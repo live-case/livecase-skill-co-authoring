@@ -9,6 +9,7 @@
 - 1 Dec 2026: Added the case folder rule: everything generated for a case is kept in one case folder.
 - 1 Dec 2026: Added the symlink installer and the start-of-session update reminder.
 - 1 Dec 2026: Switched the case source of truth to a local Markdown case file (`case.md`) and removed the online-document dependency from the skills and docs.
+- 1 Dec 2026: the platform build now sets the cover image and every character avatar as a required, read-back step; validation treats a missing cover or avatar as a major finding.
 
 ## History before this repository (November 2026)
 

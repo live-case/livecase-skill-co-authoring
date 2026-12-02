@@ -123,6 +123,8 @@ This case file governs this case. Reusable skill instructions live separately in
 
 [A ID register, readiness, text equivalents, and two or three learner-facing documents with what they reveal and hide]
 
+[Cover image: brief, file in the case folder, platform status]
+
 ## Detailed beats
 
 **TLDR**

@@ -195,7 +195,7 @@ Skill: [Final platform build](../livecase-platform-build/SKILL.md).
 
 Purpose: Convert the reviewed content into LiveCase only after the final build scope is explicitly authorized.
 
-Required output: A saved case, manuscript-to-platform ID map, conversion log and saved-content review.
+Required output: A saved case, manuscript-to-platform ID map, conversion log, saved-content review, and cover image and character avatars set and read back.
 
 Proof check and quality control: Verify target, revision and authorization before writing. Read every saved page back against the manuscript and review the saved experience. Report runtime and pilot checks separately from content fidelity. Write the scorecard author note.
 

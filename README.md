@@ -191,7 +191,7 @@ After review and approval: save a Resume checkpoint and request context compacti
 
 [Final platform build](skills/livecase-platform-build/SKILL.md)
 
-Convert the reviewed content into LiveCase only after the final build scope is explicitly authorized.
+Convert the reviewed content into LiveCase only after the final build scope is explicitly authorized. The build sets the cover image and character avatars and reads them back.
 
 Quality gate: Verify target, revision and authorization before writing. Read every saved page back against the manuscript and review the saved experience. Report runtime and pilot checks separately from content fidelity.
 

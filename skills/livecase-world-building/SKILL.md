@@ -27,7 +27,7 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 8. Create an evidence ledger with stable IDs, source or fiction status, reliability, framework link, options supported or challenged, who knows it and when learners can access it. Add at most two or three learner-facing documents, each with what it reveals and what it hides.
 
-9. Create an asset register with purpose, evidence IDs, owner, planned/provided/access-checked/inspected status and text equivalent for essential visual or audio information. Keep private character knowledge separate from learner prerequisites.
+9. Create an asset register with purpose, evidence IDs, owner, planned/provided/access-checked/inspected status and text equivalent for essential visual or audio information, plus a cover image brief for the case (one thematic focal point from the setting or dilemma, no text, not a headshot). Keep private character knowledge separate from learner prerequisites.
 
 10. Check names, facts, dates, arithmetic and incentives; record any proposed outline changes for review.
 
