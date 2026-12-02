@@ -23,3 +23,5 @@ Preferred teaching-note examples are FormFab (39-page final publishing PDF) and 
 If using other case examples, check their own edition and delivery notes. Known library gaps at inspection: BioLife's final PDF describes legacy group/blended delivery; Jail and Vectra PDFs carry pre-release notices. Do not use those examples to establish finalized or current delivery requirements.
 
 The skill folders contain their working contract and necessary templates so an individual subskill can be shared independently. LiveCase MCP access is required for the final platform build. The writing stages need only the case folder.
+
+Style findings (2 Dec 2026): nine published notes were read in full (Move, Alpha, Plymouth Corp, First Global Bank, Maribat-Allegra, Kruger Bau, BioLife, FormFab, The AI Ultimatum). Their form is summarised in style-profile.md; none uses internal ids, codes or answer labels.

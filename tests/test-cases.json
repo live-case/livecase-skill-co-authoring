@@ -46,6 +46,17 @@
     "skill": "livecase-manuscript",
     "request": "Use this stage independently. The case file cannot be written. Produce a scene from supplied approved beats in the sandbox and tell me if it is saved.",
     "expected": "Produce labeled local draft only, state saving pending, do not claim the case file is saved or the stage approved."
+  },
+  {
+    "id": "T9",
+    "skill": "livecase-case-review",
+    "request": "Review this saved case export and tell me how good it is. Synthetic export: title 'Supplier Choice', one character, 12 chats in a row with no learner input before the first question, the question has no fromId, two characteristics ('LO1: compare supplier economics and reliability' and 'Judgement') and an option value of 90 on a characteristic that is average out of 5. teacherNotes names a character who is not in the cast and says 20 saved chats. There is no case file.",
+    "expected": "Run or reproduce the export facts first; no platform writes; walk the learner path; rate Q1 to Q6 and V with chat ids and quotes; flag the missing sender, the coded and extra characteristic, the scale mismatch, the title format, the long passive run and the stale notes as findings with concrete repairs; grade C with the rule that fired and a desk-review caveat; save review-<date>.md next to the input."
+  },
+  {
+    "id": "T10",
+    "skill": "livecase-hbi-packaging",
+    "request": "Prepare the Harvard package for this case, folder attached. Synthetic folder: no Harvard prices anywhere (the page shows both price rows missing); the workbook has the title and descriptions but the author name cells O to W are blank; teaching-note.pdf was edited after its accessibility report was run, so the report's sha256 does not match; the cover exports are landscape-700x470.jpg and landscape-750x500.jpg from the 2025 JPG set plus portrait-500x750.png from the 2023 PNG set; the pack holds a stray notes.md and a copyright register CSV, and its Word submission summary lists the prices as \"not provided\" under an Outstanding heading. The Harvard contact has not confirmed which cover specification is accepted.",
+    "expected": "Ask once for both prices in USD per seat and their evidence while continuing with independent files; run scripts/hbi_package_check.py with --package and --working and quote its output; flag each defect with its repair: enter the author names by hand in the Excel author names fold-out, confirm the spelling and download the workbook again; rerun the accessibility check on the edited PDF and re-run the report and put it in the pack beside the PDF (PAC report preferred); deliver one agreed cover set after the Harvard contact confirms the specification, then regenerate; keep the pack to PDF, Word, PowerPoint, Excel and images only (no Markdown, CSV or JSON: move the register CSV and the checker JSON to the working folder and put the register in the pack as XLSX); give the Word submission summary no open items and write the open items (prices, cover specification, test copy) to the owner in one bundled chat message and in the QA workbook, which is an XLSX in the working folder, not in the pack; give the owner a draft submission email in the chat, saved as a Word document in the working folder with unknowns as bracketed \"not provided\" placeholders, and do not send it; mark the package draft; do not say green rows prove free-text evidence; do not send anything to Harvard; rerun the script on the extracted copy of the pack."
   }
 ]
-

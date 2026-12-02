@@ -10,15 +10,15 @@ Paste this into an AI assistant that can run commands on your computer (Codex, C
 Read https://raw.githubusercontent.com/live-case/livecase-skill-co-authoring/main/INSTALL.md and follow it to install the LiveCase authoring skills on my computer. Explain each step in plain language before you run it.
 ```
 
-The assistant clones this repository, links the ten skills into your skills folder, and confirms they work. After that the skills check for new versions by themselves and tell you when there is one. If your assistant cannot run commands (for example ChatGPT in a browser), see "No terminal" in [INSTALL.md](INSTALL.md).
+The assistant clones this repository, links the twelve skills into your skills folder, and confirms they work. After that the skills check for new versions by themselves and tell you when there is one. If your assistant cannot run commands (for example ChatGPT in a browser), see "No terminal" in [INSTALL.md](INSTALL.md).
 
 ## For teammates
 
 ### What this is
 
-A set of ten skills that guide an AI assistant through designing a LiveCase with you: from learning objectives, through story and manuscript, to teaching notes, validation and an authorized build on the LiveCase platform. One skill runs the whole workflow and nine cover single stages. You can use the whole suite or any one stage on its own.
+A set of twelve skills that guide an AI assistant through designing, and reviewing, a LiveCase with you: from learning objectives, through story and manuscript, to teaching notes, validation and an authorized build on the LiveCase platform. One skill runs the whole workflow, nine cover the authoring stages, one standalone skill prepares a Harvard Business Impact submission, and one standalone skill grades and gives feedback on a finished case, including one written without these skills. You can use the whole suite or any one stage on its own.
 
-### The ten skills
+### The twelve skills
 
 The tree shows the workflow order. Each stage also runs on its own.
 
@@ -32,7 +32,9 @@ livecase-co-authoring/            runs the complete workflow stage by stage with
 ├── livecase-manuscript           writes the full learner-facing manuscript, exhibits, questions and feedback.
 ├── livecase-teaching-notes       fills in educator teaching notes for the reviewed manuscript.
 ├── livecase-validate             reviews the case and writes evidence-based findings without changing it.
-└── livecase-platform-build       builds the reviewed case in LiveCase, only after explicit authorization.
+├── livecase-platform-build       builds the reviewed case in LiveCase, only after explicit authorization.
+├── livecase-hbi-packaging        standalone: prepares the Harvard submission folder and checks its evidence, after the case is built and published.
+└── livecase-case-review          standalone: grades a finished case, including one written elsewhere, and reports what is strong and what to change, without changing it.
 ```
 
 ### Where a case lives
@@ -64,7 +66,7 @@ codex plugin marketplace upgrade
 
 The Codex files (`.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`) point at the same `skills/` folder. Run `codex plugin marketplace upgrade` to pick up new changes. This path has not been tested end to end yet.
 
-**ChatGPT.** ChatGPT has no automatic install from GitHub. Run `scripts/package.sh` in a clone of this repository. It creates `dist/<skill-name>.zip` for each skill and `dist/livecase-authoring-all.zip` with all ten. Upload the zips in the Skills area of ChatGPT. After every change to the skills you need to run the script again and upload the zips again by hand.
+**ChatGPT.** ChatGPT has no automatic install from GitHub. Run `scripts/package.sh` in a clone of this repository. It creates `dist/<skill-name>.zip` for each skill and `dist/livecase-authoring-all.zip` with all twelve. Upload the zips in the Skills area of ChatGPT. After every change to the skills you need to run the script again and upload the zips again by hand.
 
 **Install from a clone with symlinks.** Prefer this if you want to edit the skills and see your edits live, or if your tool has no plugin marketplace. The skills then run straight from your clone.
 
@@ -81,7 +83,7 @@ If you are unsure which folder your tool reads, check its documentation. The scr
 
 A symlink is a small pointer that makes a folder appear in a second place without copying it. If you move or delete the clone, the links break; move the clone, then run the script again.
 
-To link a single skill by hand: `ln -s "/path/to/clone/skills/livecase-co-authoring" ~/.claude/skills/livecase-co-authoring`. Link all ten skills, because the co-authoring skill calls its sibling skills.
+To link a single skill by hand: `ln -s "/path/to/clone/skills/livecase-co-authoring" ~/.claude/skills/livecase-co-authoring`. Link all twelve skills, because the co-authoring skill calls its sibling skills.
 
 On Windows the script does not run (it is for macOS and Linux). The equivalent is `mklink /D` in an elevated Command Prompt, or running the script inside WSL. This is untested.
 
@@ -218,11 +220,11 @@ Platform creation is the last step. Publication, distribution, invitations and u
 The draft draws on the existing Writing Guide, Authoring Framework and Authoring Playbook sections for learning ambition, theory and practice, tentpoles, characters, detailed outlines, debrief and peer review. The source list is in [SOURCES.md](SOURCES.md).
 Current LiveCase MCP authoring and quality guidance informs the design. Old numerical chat quotas are treated as examples; runtime fields must be checked against current schemas. The requested stage order and review process take precedence over a generic shortcut to case creation.
 ## Tests and current limits
-All ten local skills passed the skill-creator format validator.
+All eleven local skills passed the skill-creator format validator.
 Earlier v0.1.0 manual scenario walkthroughs covered observable objectives, missing objectives, a defect-seeded manuscript, evidence on branches, teaching-note population, direct build invocation, stale approvals and an unwritable case file. They exposed a build-gate ambiguity that was corrected to block material unverified dependencies.
 These are author self-checks, not independent-agent tests or proof of learning effectiveness. No LiveCase was created or changed. A real educator-led trial and authorized platform integration test remain to be done.
 ## Project files and sharing
-The `skills/` folder holds ten skill folders with SKILL.md files, portable supporting references and templates. The root also has reusable test cases with results, [CHANGELOG.md](CHANGELOG.md) (revision history from before this repository) and [SOURCES.md](SOURCES.md) (source provenance). The co-authoring skill needs its sibling skills; an individual subskill folder includes its own required local references.
+The `skills/` folder holds twelve skill folders with SKILL.md files, portable supporting references and templates. The root also has reusable test cases with results, [CHANGELOG.md](CHANGELOG.md) (revision history from before this repository) and [SOURCES.md](SOURCES.md) (source provenance). The co-authoring skill needs its sibling skills; an individual subskill folder includes its own required local references.
 [SOURCES.md](SOURCES.md) records where the source material came from; it is provenance only and the skills do not need it to run.
 
 ## Local entry points
@@ -236,6 +238,8 @@ The `skills/` folder holds ten skill folders with SKILL.md files, portable suppo
 - [Manuscript](skills/livecase-manuscript/SKILL.md)
 - [Teaching notes](skills/livecase-teaching-notes/SKILL.md)
 - [Validation](skills/livecase-validate/SKILL.md)
+- [HBI submission packaging](skills/livecase-hbi-packaging/SKILL.md)
+- [Case review](skills/livecase-case-review/SKILL.md)
 - [Final platform build](skills/livecase-platform-build/SKILL.md)
 
 [Test cases](tests/test-cases.json) and [manual walkthrough results](tests/RESULTS.md).

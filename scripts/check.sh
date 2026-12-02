@@ -77,6 +77,30 @@ lint_test() {
   rm -f /tmp/livecase-lint-test.$$
 }
 
+case_review_test() {
+  ( cd skills/livecase-case-review/scripts && python3 -I case_export_check_test.py >/dev/null 2>/tmp/livecase-review-test.$$ ) \
+    || { cat /tmp/livecase-review-test.$$ >&2; rm -f /tmp/livecase-review-test.$$; return 1; }
+  rm -f /tmp/livecase-review-test.$$
+}
+
+hbi_package_test() {
+  ( cd skills/livecase-hbi-packaging/scripts && python3 -B -I hbi_package_check_test.py >/dev/null 2>/tmp/livecase-hbi-test.$$ ) \
+    || { cat /tmp/livecase-hbi-test.$$ >&2; rm -f /tmp/livecase-hbi-test.$$; return 1; }
+  rm -f /tmp/livecase-hbi-test.$$
+}
+
+hbi_build_docs_test() {
+  ( cd skills/livecase-hbi-packaging/scripts && python3 -B -I build_docs_test.py >/dev/null 2>/tmp/livecase-hbi-docs-test.$$ ) \
+    || { cat /tmp/livecase-hbi-docs-test.$$ >&2; rm -f /tmp/livecase-hbi-docs-test.$$; return 1; }
+  rm -f /tmp/livecase-hbi-docs-test.$$
+}
+
+teaching_notes_lint_test() {
+  ( cd skills/livecase-teaching-notes/scripts && python3 -I tn_lint_test.py >/dev/null 2>/tmp/livecase-tn-lint-test.$$ ) \
+    || { cat /tmp/livecase-tn-lint-test.$$ >&2; rm -f /tmp/livecase-tn-lint-test.$$; return 1; }
+  rm -f /tmp/livecase-tn-lint-test.$$
+}
+
 # (e) no online-document references. CHANGELOG.md and SOURCES.md are exempt.
 no_online_docs() {
   local out
@@ -91,6 +115,10 @@ no_online_docs() {
 
 run "SKILL.md frontmatter (name = folder, description present)" py_checks frontmatter
 run "dialogue_lint unit tests" lint_test
+run "case_export_check unit tests" case_review_test
+run "hbi_package_check unit tests" hbi_package_test
+run "build_docs unit tests (Word and Excel writer)" hbi_build_docs_test
+run "tn_lint (teaching notes published-form check) unit tests" teaching_notes_lint_test
 run "all JSON files parse" py_checks json
 run "relative Markdown links resolve" py_checks links
 run "no online-document references in skills" no_online_docs

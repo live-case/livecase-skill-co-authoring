@@ -2,7 +2,7 @@
 
 You are helping a person install the LiveCase authoring skills on their computer. They may not be technical. Explain each step in one plain sentence before you run it, show what happened, and stop and ask if anything looks different from what this guide describes. Never delete or overwrite an existing folder without asking.
 
-The result: a copy of this repository on their computer, with its ten skills linked into the skills folder of their AI assistant. Because the skills are links, updating the copy updates every skill at once.
+The result: a copy of this repository on their computer, with its twelve skills linked into the skills folder of their AI assistant. Because the skills are links, updating the copy updates every skill at once.
 
 ## 0. Can you run commands on their computer?
 
@@ -48,11 +48,11 @@ If you are not sure which one applies, check the assistant's own documentation o
 ~/livecase-skill-co-authoring/scripts/install-symlinks.sh ~/.codex/skills
 ```
 
-Replace the folder with the one from step 3. Expect a summary of 10 skills linked. If the script warns that a real folder with the same name already exists, it has left that folder alone: show the person the warning and ask what they want to do.
+Replace the folder with the one from step 3. Expect a summary of 11 skills linked. If the script warns that a real folder with the same name already exists, it has left that folder alone: show the person the warning and ask what they want to do.
 
 ## 5. Check and hand over
 
-1. List the links: `ls -l ~/.codex/skills | grep livecase-` should show ten entries pointing into `~/livecase-skill-co-authoring/skills/`.
+1. List the links: `ls -l ~/.codex/skills | grep livecase-` should show twelve entries pointing into `~/livecase-skill-co-authoring/skills/`.
 2. Tell the person to start a new session in their assistant, because skills are loaded when a session starts.
 3. Tell them how to begin: "Use the livecase-co-authoring skill to start a new case about [topic]." The skill creates a case folder with a `case.md` file and gives a link to it.
 
@@ -77,7 +77,7 @@ This removes only the links. The repository folder and any cases stay where they
 
 If the assistant cannot run commands on the person's computer, the skills can be uploaded by hand:
 
-1. Open the latest release at https://github.com/live-case/livecase-skill-co-authoring/releases and download the skill zip files. There is one zip per skill; all ten are needed because the co-authoring skill calls the other nine.
+1. Open the latest release at https://github.com/live-case/livecase-skill-co-authoring/releases and download the skill zip files. There is one zip per skill; upload all of them. The co-authoring skill calls the nine stage skills, and HBI packaging and case review are standalone.
 2. Upload them in the assistant's Skills area.
 3. This kind of install does not update by itself. After a new release, download and upload the zips again.
 

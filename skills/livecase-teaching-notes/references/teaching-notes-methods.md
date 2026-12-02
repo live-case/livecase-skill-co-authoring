@@ -1,5 +1,9 @@
 # Teaching Notes Field Reference
 
+## Published-form rule (applies to every contract below)
+
+The contracts below describe platform fields and use working labels (evidence ids such as E1, framework codes, answer labels). The finished teaching notes are an educator-facing published document. In them, never print ids or codes: give each piece of evidence a plain name in the first column of the evidence matrix (column heading "Evidence" instead of "Evidence ID"), refer to moments by episode number and title and by character, and spell out acronyms. Keep the stable ids and the mapping from each plain name to its id in the case file working record. Run `scripts/tn_lint.py` on the finished notes. Where this file says "retain its stable Evidence ID", read it as: retain it in the working record.
+
 This file is the single source of truth for teaching notes generated during metadata packaging.
 Use the method ID supplied in the metadata-generation prompt to select the correct contract below.
 

@@ -242,7 +242,7 @@ Preserve stable IDs across stages. Evidence available only in private notes, app
 
 ## Execution boundaries
 
-Read the linked subskill directly when named-skill invocation is unavailable. The co-authoring workflow needs its sibling skills; each standalone skill contains its own required references. Missing instructions are a dependency to resolve, not a completed handoff. This is a sequential workflow, not an instruction to spawn agents.
+Read the linked subskill directly when named-skill invocation is unavailable. The co-authoring workflow needs its sibling skills; each standalone skill contains its own required references. Missing instructions are a dependency to resolve, not a completed handoff. This is a sequential workflow, not an instruction to spawn agents. To review a case that already exists, such as one written without this suite or one that has no case file, use [Case review](../livecase-case-review/SKILL.md) instead of the validation stage; it is standalone and read-only.
 
 At the final build gate, require the current approved manuscript and teaching notes, a complete validation review and resolved material dependencies. Present the exact target/new-case plan and revision for authorization. Inspect current LiveCase schemas, use returned IDs and preserve unrelated content. Review all saved pages after writing. A successful write is not proof of quality or learning effectiveness.
 
