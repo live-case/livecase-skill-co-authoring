@@ -1,0 +1,20 @@
+{
+  "name": "livecase-skills",
+  "interface": {
+    "displayName": "LiveCase skills"
+  },
+  "plugins": [
+    {
+      "name": "livecase-authoring",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

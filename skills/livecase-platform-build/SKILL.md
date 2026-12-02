@@ -1,0 +1,112 @@
+---
+name: livecase-platform-build
+description: Convert a reviewed LiveCase manuscript into platform content through the LiveCase MCP only after staged validation and explicit build authorization. Supports standalone entry with the same prerequisites.
+---
+
+# Final platform build
+
+Goal: Create a faithful, verified LiveCase implementation of the approved manuscript and educator materials within the user's authorized scope. Maintain this work in the case file, the case's source of truth.
+
+Source of truth: the case file, a Markdown file named `case.md` in the folder of the specific LiveCase being created. It holds or links the current case artifacts, decisions, reviews and approvals. The reusable skills describe the process; they are not the case's source of truth. Use the same case file across all stages and standalone runs.
+
+## Procedure
+
+1. Open the case file and record its path and current revision before drafting. Read this stage's relevant sections and prior decisions. If no case file is identified, ask whether one exists; if not, create it from the case template as described in the working contract and give the user its link. Do not start a second case file for the same case. Read the Progress table in Document control first and set this stage to In progress; if the table is missing, add it as described in the working contract.
+
+2. Read references/working-contract.md. Verify the case file, approved objectives/framework/design/manuscript/teaching notes, current asset register and validation report. Direct invocation does not bypass these prerequisites. Obtain missing approvals or repairs before any platform mutation. A Needs revision or Needs verification verdict involving required content, branches or assets blocks the build until resolved and rechecked.
+
+3. Prepare a concrete build plan: exact manuscript revision, case title/type, target case ID or new-case intent, sections, entities, chats, assets, scoring and teaching notes to write. Present material unresolved items. Require explicit authorization of this build scope; do not ask again if that exact scope is already authorized.
+
+4. Before executing, re-read the case file's current revision and ensure it has not materially changed since authorization. Discover current LiveCase schemas and guidance. If the connector is absent, prepare the conversion plan and report the dependency; do not invent calls or claim a build occurred.
+
+5. For an existing case, call list_my_cases and select_case with the verified ID; inspect existing structure and preserve unrelated content. For an authorized new case, call create_case and use its returned selected case. Confirm the active case before subsequent mutations and stop if selection changes.
+
+6. Create required sections, characters, badges and characteristics before referring to their returned IDs. Use lookup_chat_type for exact payloads. Episode-type cases omit section_id; season/series chats require the episode ID, never the season ID. Read characteristic scales before assigning scores. Create at most two characteristics, with short names from the assessment design; never create one per objective.
+
+7. Assign voices automatically. After creating the characters, call assign_character_voices (all characters; pass voice_brief_overrides with each card's voice brief so the pick follows the World section; overwrite only on a rebuild that changed a brief). Read back get_series_characters and confirm every speaking character has aiVoice. After creating the chats, call generate_voice_memo_audio with every voice-memo chat id (batches of up to 20) and confirm each returns generated or existing with an audioPath. Record voice labels and memo audio status in the build ledger. If these tools are absent from the connector (older server), stop the build at this step and report it as a blocker with the tool names; do not fall back to the web app silently. A manual web-app assignment (Select Voice in the character editor, then generate audio on each memo) is allowed only when the owner explicitly accepts it for that build, and it is recorded as a deviation.
+
+8. Convert faithfully, preserving wording, order, voices, length variation, evidence placement and branch behavior. Use supported batch creation within its current limits. Maintain a ledger from manuscript IDs to returned platform IDs and batch outcomes. After an uncertain write, inspect saved content before retrying so content is not duplicated. Set from_id on every question and browser chat to the manuscript's sender; if the manuscript lacks one, stop and report rather than omitting it. A browser payload carries title, screenReaderSummary and Markdown content as written. Map layout v2 elements (defined in the manuscript contract) to payload fields:
+
+    - header sender: from_id
+    - [gate: badge X]: top-level badge_id
+    - [grants badge: X]: answers[i].givesBadgeId
+    - [<Characteristic>: value]: answers[i].characteristics[{characteristicId, value}]
+    - (correct): isCorrect
+    - browser title:, summary:, fence: data.title, data.screenReaderSummary, data.content
+    - ai-chat Prompt for participant: data.userPrompt; knowledge-base fence: data.knowledgeBase; [limit: n exchanges]: data.limit; Grading: data.gradingCriteria; Feedback instructions: data.feedbackInstructions
+    - card voice brief: assign_character_voices.voice_brief_overrides
+    - manuscript [voice: ...] tag: informational only; the sender's aiVoice is the source of truth  
+
+    Confirm the field names gradingCriteria and feedbackInstructions (and the others) against lookup_chat_type at build time; if the schema differs, follow the schema and record the difference in the case file.
+
+9. Use current supported fields for metadata and teaching notes. As inspected in this draft, update_series accepts teacherNotes Markdown, not teachingNotesAdditionalSections. Recheck the schema at execution. Upload or generate only authorized assets; do not substitute unapproved material for missing evidence.
+
+10. Read back all saved sections, chats, branches and linked assets; compare against the approved manuscript and run the saved-case quality review over every page. Repair conversion defects within the authorized scope. Substantive story changes return to the manuscript review stage. Read back that every question and browser chat has a from_id, that the characteristics count and names match the assessment design, and that browser content kept its Markdown structure. Read back the final author-note scorecard and confirm it carries the current revision's column. Read back that every speaking character has aiVoice (get_series_characters) and every voice memo has an audioPath (get_series_chats); absence of the voice tools is a reported blocker, never a silent gap.
+
+11. After the build is read back, create or extend one author-note chat at the very end of the case holding the quality scorecard: a Markdown table whose columns are #, criterion short name and one column per revision of this case only (Rev 1 (date), Rev 2 (date), ...), with 24 rows plus Group A, Group B and Total rows, no benchmark column and no other case's name, then the gap and win lines and the five item ids an owner should read as a learner. Use type: "author-note", a top-level message string and position: "end", with no data and no from_id; the note is invisible to learners. On a rebuild or a later revision, update the existing note by adding a column; never overwrite earlier columns.
+
+12. The final chat is the author-note scorecard with the current revision's column.
+
+13. Record the case link, actual IDs, revision, conversion results, quality findings and unresolved runtime/pilot checks in the case file, and save payloads, the build report and fidelity checks as files under `build/` in the case folder. Stop on permission/schema failures, ambiguous writes or unexpected target changes and reconcile before continuing. Do not publish, distribute, invite users, delete content or overwrite unrelated work without separate applicable authorization.
+
+## Stage design requirements
+
+Use the approved typed manuscript as the conversion contract. Map authoring item IDs and display names to real returned platform IDs. Inspect current schemas for each used type, including scoring, feedback and media behavior; pipeline name-based fields are not MCP fields.
+Do not repair a missing exhibit, rewrite a question, change scoring or redesign a branch silently while building. Record incompatibilities in the case file and return material content changes to manuscript review. After the authorized build, compare every saved item with the approved script, then report runtime behavior separately.
+
+## Inputs
+
+The case file, current stage approvals, completed manuscript and teaching notes, validation evidence, explicit build authorization, and LiveCase MCP access.
+
+## Output
+
+Save this stage's deliverable in Final build authorization and results in the case file. A companion file must sit in the case folder and be linked there with its revision. Record quality findings and actual approval status, read back the update, and return the link to the case file. If saving is unavailable, label the result provisional and saving pending.
+
+Open the section with a TLDR of three to six bullets, written after the section is complete and updated when it changes, giving counts and names before detail: the case id and title, the counts by type, the badges, the images, the deviations count, the unverified runtime items. Format the section in Markdown: a heading for each part and for each entity such as a character card or a scene, Markdown tables for registers, bold labels for fields, and paragraphs of at most four lines.
+
+Saved case with source-to-platform mapping, readback comparison, saved-content quality review and scoped readiness report.
+
+## Working rules and references
+
+Read [Working contract](references/working-contract.md) for independent use, the case file, review records and revision handling. Read [Source basis](references/source-basis.md) when checking provenance or resolving old guidance.
+
+## Stage transition and context compaction
+
+After completing the final quality check and obtaining or reusing the user's approval of the current revision:
+1. Save the artifact and quality evidence in the case file. Record unresolved items and actual approval; do not compress away a blocker. Update this stage's row and the Now, Next step and Next skill lines in the Progress table.
+2. Update a short Resume checkpoint in the case file: case file path; current revision; completed stage; approved decisions and constraints; artifact section links and IDs; quality status and unresolved items; next stage and minimum sections to read; authorization boundaries and any platform IDs or uncertain writes.
+3. Request context compaction before loading the next stage. Use an exposed compaction tool if the environment provides one. If compaction is user-operated, ask the user to run the supported compact command (for example /compact where available). Do not send a slash command through a shell or claim a plain-text request executed it.
+4. If compaction is unavailable, say so once, retain the checkpoint and offer a fresh conversation using it if needed. A summary alone does not shrink the existing context window. Continue within the user's authorized scope while loading only the next skill and its required case file sections.
+5. After compaction or a new session, reread the checkpoint and current relevant case file sections. Check revisions and preserve approvals, unresolved findings and permissions. Do not reread the entire library or paste earlier drafts into the next stage.
+
+Use this transition when handing off to a next stage, including after a standalone skill. If the user requested only this stage, save the checkpoint and stop at that scope. A failed quality check returns to repair and review, not to the next stage. After the final build, save a closing checkpoint; no additional stage is implied.
+
+
+## Source-of-truth handoff
+
+Before handing off or requesting compaction, save and verify the current stage in the case file. Carry its path, revision, section links, approval status and unresolved findings in the Resume checkpoint. Resume from the case file rather than relying on conversation memory.
+
+## Section example
+
+Reference for a build verification checklist: FormFab, Tasks, p. 15, and Appendix A: Detailed Scenario Outline, pp. 34-35.
+What to learn: the task inventory differentiates multiple-choice questions, open AI conversations, ranking, written responses and feedback, while the walkthrough explains their order. These are useful categories for checking fidelity after conversion.
+Adaptation: in the case file's Build plan, map each approved manuscript item ID to the actual returned platform ID, type, order, evidence asset, branch condition, scoring behavior and readback result. Resolve assessment ambiguities before authorizing the build. Save the exact authorization and reviewed manuscript revision alongside that map.
+Proof check: verify every saved page against the approved manuscript and log runtime behavior separately. These teaching notes do not demonstrate a successful MCP build, current schema support, or tested AI behavior. Use current tool schemas and the existing final authorization gate. No platform case should be created merely to use these examples.
+
+Read [the portable example reference](references/examples.md) for source details and adaptation limits.
+
+## Quality check
+
+- The stage design requirements above have evidence-backed Pass, Needs revision or Needs verification results saved against this revision in the case file.
+
+- Source-of-truth check: the case file path and reviewed revision are recorded; this stage's output, quality findings and approval status are saved and read back; the Resume checkpoint points to the next stage's current inputs. Unsaved work is explicitly provisional and is not marked complete.
+- The Progress table in Document control shows this stage's true status, and Now, Next step and Next skill are current.
+
+- Exact target, manuscript revision and build scope match the user's authorization.
+- All references use returned IDs, every required asset is present and chat ordering and branch conditions match the manuscript.
+- Scoring scales and teaching notes survived conversion accurately, with no invented fields.
+- Every saved page was reviewed; tool success is not substituted for content validation.
+- Every speaking character has aiVoice and every voice memo has audio; absence of the voice tools is a reported blocker, never a silent gap.
+- The scorecard author note exists as the final chat, is invisible to learners, and carries the current revision's column with earlier columns intact.
+- No publication or unrelated changes occurred. Any unresolved runtime or live AI behavior is reported.
+- Section opens with a TLDR that matches the content (counts and names first); registers are Markdown tables; parts and entities have real headings

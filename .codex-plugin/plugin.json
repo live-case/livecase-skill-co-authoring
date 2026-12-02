@@ -1,0 +1,6 @@
+{
+  "name": "livecase-authoring",
+  "version": "0.1.0",
+  "description": "A suite of skills for co-authoring a LiveCase from learning objectives through a validated manuscript, teaching notes and an authorized platform build.",
+  "skills": "./skills/"
+}

@@ -1,0 +1,6 @@
+# 8. Validation and proof checks
+
+Worked finding from the research: FormFab, Tasks, p. 15; Game Scores, p. 24; and Appendix B, p. 36. The task and scoring tables label stakeholder sequencing and the strategic decision as unscored, while other passages describe highest scores or partial credit for those choices.
+Why useful: a document can be a strong teaching example and still contain an unresolved implementation claim. This is a concrete cross-section consistency check, not evidence of a runtime defect.
+Example review entry, newly written: finding QC-01; scope: published teaching-note wording; evidence: pp. 15, 24, 36; issue: numeric scoring versus explanatory ranking is ambiguous; impact: educators may misinterpret performance; proposed repair: compare the exact deployed tasks with the approved manuscript, then align all descriptions; status: unresolved, platform not inspected. Treat as major if it affects the new case's assessment claims.
+Save comparable findings with severity, evidence, owner, repair and retest status in the Review log of the case file. Proof check: do not mark a finding resolved until the relevant artifact has been reread; distinguish document review, runtime checks and learning-effectiveness evidence.
