@@ -20,16 +20,20 @@ A set of ten skills that guide an AI assistant through designing a LiveCase with
 
 ### The ten skills
 
-- **livecase-co-authoring**: runs the complete workflow stage by stage with quality gates and checkpoints.
-- **livecase-learning-objectives**: defines observable learning objectives, audience, scope and success evidence.
-- **livecase-framework**: selects a learning framework and links it to decisions in the case.
-- **livecase-basic-outline**: sketches the narrative arc and the key events around a central dilemma.
-- **livecase-world-building**: builds the setting, characters, evidence and asset plan.
-- **livecase-detailed-beats**: turns the outline into an ordered beat plan with learner actions, evidence and branches.
-- **livecase-manuscript**: writes the full learner-facing manuscript, exhibits, questions and feedback.
-- **livecase-teaching-notes**: fills in educator teaching notes for the reviewed manuscript.
-- **livecase-validate**: reviews the case and writes evidence-based findings without changing it.
-- **livecase-platform-build**: builds the reviewed case in LiveCase, only after explicit authorization.
+The tree shows the workflow order. Each stage also runs on its own.
+
+```text
+livecase-co-authoring/            runs the complete workflow stage by stage with quality gates and checkpoints.
+├── livecase-learning-objectives  defines observable learning objectives, audience, scope and success evidence.
+├── livecase-framework            selects a learning framework and links it to decisions in the case.
+├── livecase-basic-outline        sketches the narrative arc and the key events around a central dilemma.
+├── livecase-world-building       builds the setting, characters, evidence and asset plan.
+├── livecase-detailed-beats       turns the outline into an ordered beat plan with learner actions, evidence and branches.
+├── livecase-manuscript           writes the full learner-facing manuscript, exhibits, questions and feedback.
+├── livecase-teaching-notes       fills in educator teaching notes for the reviewed manuscript.
+├── livecase-validate             reviews the case and writes evidence-based findings without changing it.
+└── livecase-platform-build       builds the reviewed case in LiveCase, only after explicit authorization.
+```
 
 ### Where a case lives
 
