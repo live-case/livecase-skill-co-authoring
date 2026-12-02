@@ -19,21 +19,21 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 4. Write dialogue that reflects each character's knowledge, goals and voice. Vary message length with meaning and medium. Keep full thoughts intact and remove repeated exposition.
 
-5. Write dialogue as speech, not prose (criterion 16). Use contractions where the character would, fragments and interruptions. Put no exposition in dialogue: no "As you know", no "Let me explain", no recap of facts both speakers know. Avoid AI tells: stock openers, exclamation marks, stacked adjectives, "not X but Y" constructions and lines that habitually end in a question.
+5. Preserve the planned elements from the beats (the six qualities). Write the cold open exactly as planned: first character speaks within the first 3 items, the dilemma is felt within about 5 items, onboarding and orientation after the hook. Keep each episode's planted loops, its cliffhanger and the payoffs recorded in the open-loop ledger; do not resolve a loop early or drop it. Keep the concept-to-learner-action map: a framework concept appears as something the learner uses (a number to set, a lever to pull, a trap to spot), ideally before or instead of being explained. Keep each character's agenda in their lines: they want something from the learner and press for it. Keep each episode's "What changes" beat and the class takeaway material (the position, number, role play, negotiation or debate the professor will run). If writing shows that a planned element cannot work, raise it as a change to the beats rather than silently dropping it.
 
-6. Give each main character the 2 to 3 signature habits from their card (criteria 17 and 18) and use them sparsely: in at most 30 percent of that character's lines, never shared with another character. A voice also shows in what the character notices and refuses, not only in fillers.
+6. Write dialogue as speech, not prose. Use contractions where the character would, fragments and interruptions. Avoid exposition in dialogue: no "As you know", no "Let me explain", no recap of facts both speakers know. Stock openers and stacked adjectives read as filler; cut them. Exclamation marks are fine when the character would say it that way. These are craft advice for natural, varied dialogue, not quotas or gates.
 
-7. When characters disagree, each reply engages the previous line (criterion 19): it names or quotes it, pushes back on a specific point, or concedes something specific. Never write two consecutive messages from the same character.
+7. Let voice come from what each character wants, notices and refuses. A filler or verbal habit from the card can help when it is natural; use it sparingly and never as the only thing that distinguishes a character.
 
-8. Keep chat bubbles short (criterion 21): median at most 40 words, maximum 90. Put longer material in a separate document item.
+8. When characters disagree, each reply engages the previous line: it names or quotes it, pushes back on a specific point, or concedes something specific. A character may send several bubbles in a row when the moment calls for it (a burst, an interruption, a pause then a follow-up); vary the speaker when it reads better.
 
-9. Vary bubble length on purpose: at least one in seven bubbles is a one-liner under 10 words, at least one in ten runs past 45 words, and no four bubbles in a row are the same length; give each character a rhythm (one clipped, one expansive, one that swings) (criterion 24).
+9. Keep chat bubbles readable and vary their length with meaning and medium: a one-word reply where that is what the person would say, a longer speech where the character is explaining or pressing. Put long material in a separate document item. Watch for runs of same-length bubbles that read as monotone, and fix by feel; this is a craft signal, not a count.
 
-10. After every learner input, the next character line reacts to it (criterion 20), through a badge-gated variant, a reported-outcome reference or the AI chat's opening.
+10. After every learner input, let the next character line react to it, through a badge-gated variant, a reported-outcome reference or the AI chat's opening.
 
-11. Show a visible shift in each main character (criterion 22): their temperature changes at least once, for a cause the learner or an event supplies, and the arc in the card shows in the lines.
+11. Let each main character change over the case when events or the learner give them a reason; the arc in the card should show in the lines.
 
-12. For every question provide the prompt, answer options if relevant, rationale, feedback and approved scoring logic. Explain why plausible distractors tempt a thoughtful learner. Preserve defensible disagreement for open judgments. Name a cast character as sender on every question line; a question is never asked by the learner, a narrator, "the system" or a LiveCase bot, and only context items may be narration.
+12. For every question provide the prompt, answer options if relevant, rationale, feedback and approved scoring logic. Scoring is done only through characteristic values on each option (for example [Judgement: 90] on the characteristic's own scale, 0 to 100 by default); never mark a "correct" option or write "(correct)", because the correct-answer / should-score flag is deprecated. Explain why plausible distractors tempt a thoughtful learner. Preserve defensible disagreement for open judgments. Name a cast character as sender on every question line; a question is never asked by the learner, a narrator, "the system" or a LiveCase bot, and only context items may be narration.
 
 13. Supply required exhibits with concrete decision evidence, including readable figures or text alternatives. Name a cast character as sender on every document line. Write each browser document as formatted Markdown with a title, a one-sentence screenReaderSummary and a body that uses headings, bold labels, bullet lists and tables for numbers; a document longer than one idea delivered as flat paragraphs is a defect. Use HTML only where Markdown cannot express the layout. If an asset is unfinished, retain its explicit status and do not call the manuscript ready for build.
 
@@ -43,11 +43,11 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 ## Stage design requirements
 
-Read the manuscript and chat-type contract before drafting: [Manuscript and chat types](references/manuscript-chat-types.md).
+Read the manuscript and chat-type contract before drafting: [Manuscript and chat types](references/manuscript-chat-types.md). Gifs are chosen by emotion from [GIF emotions](references/gif-emotions.md).
 
-Write an ordered Markdown script, not a prose summary or JSON. Every item has a stable ID, episode/scene, explicit chat type, sender, visibility and branch condition where applicable. The sender of every question and browser item is a named cast character; the build sets from_id on each, and a question or document without one is a blocker, not a style note. Include actual dialogue, exhibits, question stems/options, feedback instructions and assessment rules. Keep author bookmarks invisible and learner grounding visible. Items follow layout v2 as defined in the manuscript contract. Each item opens with a header line, `**<ID> · <chat type> · <Sender>**` plus optional bracket tags (`[unscored]`, `[scores: <Characteristic> max n]`, `[limit: n exchanges]`, `[gate: badge <Name>]`, `[est. n min]`, `[voice: <label or brief>]` on voice-memo items). Five body elements must be visible on the item: the speech in quotes, options with their scores, gates and grants, documents in a fenced markdown or html block, and AI roleplay knowledge bases in a fenced block.
+Write an ordered Markdown script, not a prose summary or JSON. Every item has a stable ID, episode/scene, explicit chat type, sender, visibility and branch condition where applicable. The sender of every question and browser item is a named cast character; the build sets from_id on each, and a question or document without one is a blocker, not a style note. Include actual dialogue, exhibits, question stems/options, feedback instructions and assessment rules. Keep author bookmarks invisible and learner grounding visible. Items follow layout v2 as defined in the manuscript contract. Each item opens with a header line, `**<ID> · <chat type> · <Sender>**` plus optional bracket tags (`[unscored]`, `[scores: <Characteristic>, average out of 100]`, `[limit: n exchanges]`, `[gate: badge <Name>]`, `[est. n min]`, `[voice: <label or brief>]` on voice-memo items). Five body elements must be visible on the item: the speech in quotes, options with their scores, gates and grants, documents in a fenced markdown or html block, and AI roleplay knowledge bases in a fenced block.
 
-Choose types by purpose: message for typed speech; browser for documents/evidence; context for necessary framing; meeting for observed group dialogue; voice-memo for actual spoken words, only from a character whose card carries a voice brief, with the item header carrying the tag `[voice: <label or brief>]`; alert for sourced urgent updates; image/context-image for media; questions for choices/reflection; ai-chat for live practice. Use reaction types sparingly. Consult the full guide for type-specific requirements and uncommon types.
+Choose types by purpose: message for typed speech; browser for documents/evidence; context for necessary framing; meeting for observed group dialogue; voice-memo for actual spoken words, only from a character whose card carries a voice brief, with the item header carrying the tag `[voice: <label or brief>]`; alert for sourced urgent updates; image/context-image for media; questions for choices/reflection; ai-chat for live practice. Prefer a meeting or voice memo over long text exposition or a bot/context block when delivering context (a discussion between characters, or a character's voice note); keep at least one in the case and about one ai-chat per episode at its key conversation, unless the case file records a one-line reason to deviate. Every voice memo and every meeting speaker needs a voice brief on their character card. Use reaction types sparingly. Carry the planned visual layer: every image item has a sender when a character shares it (omit the sender only for a source-less context-image), an `alt:` line (learner-visible accessibility text, describing what matters for the decision), a `prompt:` line in the case's recorded visual style, an `asset:` line and an optional `caption:` line; a gif carries the same plus the character's reaction purpose. Show evidence as an image or document rather than narrating it, and put the establishing image after the first character lines. Consult the full guide for type-specific requirements and uncommon types.
 
 Each AI chat has a learner prompt and a separate four-backtick knowledge-base block with SITUATION, GOAL OF THE CONVERSATION, TONE & VIBE, INFORMATION THE CHARACTER HAS, IDEAL CONVERSATION and LIMITS. Put grading and feedback instructions outside the private block. Specify disclosure conditions and separate learner and counterpart goals.
 
@@ -71,7 +71,7 @@ Save this stage's deliverable in Manuscript in the case file. A companion file m
 
 Open the section with a TLDR of three to six bullets, written after the section is complete and updated when it changes, giving counts and names before detail: the scenes with item counts and a one-line hook each, the total items, the roleplays, the documents. Format the section in Markdown: a heading for each part and for each entity such as a character card or a scene, Markdown tables for registers, bold labels for fields, and paragraphs of at most four lines. Fenced blocks in the Manuscript are kept verbatim.
 
-Complete manuscript with stable IDs, exhibit content, questions, answer rationales, feedback, branch directions and roleplay specifications, and the owned quality scorecard criteria scores with evidence.
+Complete manuscript with stable IDs, exhibit content, questions, answer rationales, feedback, branch directions and roleplay specifications, and the stage check answers (Q1, Q4, Q5, Q6) with quoted evidence.
 
 ## Working rules and references
 
@@ -106,7 +106,12 @@ Read [the portable example reference](references/examples.md) for source details
 
 ## Quality check
 
-- The stage design requirements above have evidence-backed Pass, Needs revision or Needs verification results saved against this revision in the case file. Score this stage's owned scorecard criteria, 3 Distinct people, 4 Respond to the person, 9 Feedback on behaviour, 11 Variation and pacing, 12 Exhibits and imagery, 14 Opening hook, 16 Natural dialogue, 17 Distinct voices (blind test), 18 Signature texture and fillers, 19 Rebuttal and turn-taking, 21 Message length hygiene, 22 Emotional arc per character, 24 Length variance and cadence, 1 to 5 as defined in the quality scorecard in the Validation skill, with one line of evidence per criterion citing item or beat ids and the dialogue lint output (16, 18, 19, 21, 24) and blind attribution transcript (17) attached; record the scores in the case file's Stage decisions. A score of 2 or less on an owned criterion is a major finding and the gate does not pass until it is repaired or the user explicitly accepts it.
+- The stage design requirements above have evidence-backed Pass, Needs revision or Needs verification results saved against this revision in the case file. This is a creative process, so the stage check is a set of questions answered by quoting the manuscript, not a quota (the opening item positions are the only numbers). A "no" or an answer that cannot be quoted is a finding to repair, or to accept explicitly with the user.
+  - Q1 Hook and open loops: Quote items 1 to 5 of episode 1. Does a character speak by item 3 and is the dilemma felt by about item 5? Does onboarding come after the hook? Quote each episode's last items: is the cliffhanger there, and does the ledger show where each loop is paid off?
+  - Q4 The framework is a tool, not a lecture: Quote the item where the learner first uses each key concept. Is it used before or instead of being explained?
+  - Q5 Characters who want something from you: Quote one line per main character in which they press their agenda on the learner. Is it plausible to give in?
+  - Q6 Something real to carry into class: Quote each episode's takeaway material. What would the professor run live?
+  - Q2 and Q3 are carried from the beats: did the manuscript keep the decision question and the beat where something changes in each episode?
 - Source-of-truth check: the case file path and reviewed revision are recorded; this stage's output, quality findings and approval status are saved and read back; the Resume checkpoint points to the next stage's current inputs. Unsaved work is explicitly provisional and is not marked complete.
 - The Progress table in Document control shows this stage's true status, and Now, Next step and Next skill are current.
 
@@ -115,25 +120,14 @@ Read [the portable example reference](references/examples.md) for source details
 - Speakers are distinguishable by priorities and language, and dialogue responds to the situation.
 - Options, scoring, feedback and consequences agree; sentiment is not treated as correctness.
 - No question or document item lacks a cast character sender.
-- No voice memo from a character without a voice brief.
+- No voice memo from a character, and no meeting speaker, without a voice brief.
+- Visual layer (feeds the rated check V in validation; a case with zero images blocks Ready, other deviations need a one-line reason): about one to three images per episode as planned in the beats, every image with alt text, a prompt in the recorded style and a sender when a character shares it; deviations have a one-line reason in the case file.
+- Feature mix (default, not a gate): context is delivered by a meeting or voice memo at least once and about one ai-chat per episode, or the deviation is recorded in the case file.
 - Every browser item has a title, a summary and a fenced markdown or html block whose content uses headings, bold labels, lists and tables for numbers; no flat paragraph dumps. Fenced blocks are kept verbatim.
 - Every item follows layout v2: header with ID, type, sender and tags; type-specific body complete.
-- Dialogue lint run on the draft and attached; blind attribution test at or above 60 percent before handing off
-- No consecutive same-speaker messages; median bubble at most 40 words.
-- Dialogue lint cadence verdict at least 3 before handoff; criterion 24 scored.
+- Hygiene (credibility and continuity): no contradictions, no author notes or bookmarks left in learner text, consistent names, business detail that holds up.
+- Timeline and learner-visible continuity: for every time, tenure or sequence claim in learner-visible text (durations like "eleven years" or "six weeks", "trained you", dates, times of day, "last Thursday", deadlines), can the learner reconcile it from learner-visible text alone? The anchor must be stated where the claim first appears ("eleven years on this account", "promoted six weeks ago", "trained you four years ago"). An ambiguous anchor is a defect even when the World is consistent, because the reconciling fact never reached the learner. Clock times across items must progress forward (21:47, then 22:00, then 08:30 the next morning, then 08:44). Quote each claim with its item id and where its anchor is.
+- Craft signals, reported and not gated: consequence of choices, reaction to learner input, distinct voices (a quick blind read of unlabelled lines is a useful optional test), pacing and bubble-length variety, opening length beyond the hook rule.
 - Every objective has a learner action and feedback/reflection, with unresolved facts and assets flagged.
 - The manuscript is reviewed as a manuscript, not certified as a saved or tested LiveCase.
 - Section opens with a TLDR that matches the content (counts and names first); registers are Markdown tables; parts and entities have real headings
-- 3 Distinct people: each character has a defensible reason to be there, a distinct voice and something to add, with no interchangeable resisters
-- 4 Respond to the person: what the learner says changes the character's next exchange, and polite acknowledgement alone earns nothing
-- 9 Feedback on behaviour: feedback grades what the learner said and did with a specific improvement, and a character agreeing is not the grade
-- 11 Variation and pacing: message lengths, chat types and rhythm vary, with no uniform blocks
-- 12 Exhibits and imagery: documents and images are purposeful, titled and summarised, with numbers in tables
-- 14 Opening hook: the first five items make the learner want to continue rather than read exposition
-- 16 Natural dialogue: lines read as speech, under 3 AI tells per 100 message lines and no exposition in dialogue
-- 17 Distinct voices, blind test: unlabelled lines are attributed to the right character from the cards alone, 80 percent or more for a 5
-- 18 Signature texture and fillers: each main character has 2 to 3 distinct habits from the card, used in at most 30 percent of their lines and never shared
-- 19 Rebuttal and turn-taking: each disagreeing reply engages the previous line and speakers alternate
-- 21 Message length hygiene: bubble median at most 40 words, maximum 90, documents as separate items
-- 22 Emotional arc per character: each main character shifts temperature at least once, for a cause
-- 24 Length variance and cadence: bubbles vary like real talk, with one-liners, a few long ones and no run of same-length bubbles (CV at least 0.6 for a 5)

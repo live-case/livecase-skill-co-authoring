@@ -15,7 +15,7 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 2. Find or create the case file before anything else. If the author points to an existing case file, or one for this case already exists in the working folder, open it, record its path and current revision, and read the Progress table. Never start a second case file for the same case. If there is none, create it now, without waiting for the brief to be complete: create the case folder (see Case folder below), copy the [case template](assets/case-source-of-truth-template.md) into it as `case.md` with every section present, and fill in what is already known: the case title or working title, today's date, the case file path, the case folder, revision Rev 0, and the Progress table with each step's skill file and step 0 set to In progress. Leave everything else as the template's square-bracket placeholders. Then give the author the link to the file, as a clickable Markdown link to its full path, and tell them they can keep it open beside the chat while it fills in.
 
-3. Confirm audience, purpose, duration, delivery constraints, source materials and whether the case is factual or fictional, and write the answers into Brief and constraints as they are agreed. Replace placeholders section by section as the work progresses; a section that has not been started keeps its placeholders, and a step is never marked Done while its section still contains one.
+3. Confirm audience, purpose, duration, delivery constraints, source materials and whether the case is factual or fictional, and write the answers into Brief and constraints as they are agreed. Case title (strong default; a deviation needs a one-line reason in the case file): `<Story name> | <Teaching topic>`, separator " | ". Story name: 1 to 4 words, memorable, usually the fictional company, product or a short hook (for example "Move", "Plymouth Corp", "Before the 9:00 Call"). Teaching topic: 1 to 4 words, the discipline or skill a professor would search the catalogue for (for example "Difficult Conversations", "Crisis Management", "Negotiations"); name a framework only if it is widely known by name (for example "Innovator's Method"). Whole title at most about 60 characters; no subtitle sentences, no learning-objective wording, no "A case about...". Example: "Before the 9:00 Call | Difficult Conversations". Replace placeholders section by section as the work progresses; a section that has not been started keeps its placeholders, and a step is never marked Done while its section still contains one.
 4. Read the Progress table at the top of the case file first (inside Document control, under Progress), then the Resume checkpoint, stage decisions and relevant existing artifacts. Start at the earliest incomplete or materially affected stage. Existing work may satisfy a stage after review; do not restart sound work. If the case file has no Progress table, add one from the case template and fill it from the existing sections and approval records before doing anything else.
 5. Run the numbered stages below, one at a time. Read the active subskill's instructions and necessary inputs. Each subskill can also be requested independently and must check its own prerequisites.
 6. At each stage, deliver the concrete output, perform the proof check and quality control, discuss decisions with the user and record the approved revision.
@@ -29,11 +29,22 @@ Run this sequence: brief; objectives; framework; basic outline; world building; 
 Stage 6 must deliver an ordered Markdown manuscript with explicit chat types, exact visible content, sender, item IDs, private AI knowledge bases, feedback and branch conditions. Read the [manuscript contract](../livecase-manuscript/references/manuscript-chat-types.md).
 At each gate, require evidence IDs, findings and an approved revision, not a general statement that the work looks good. Distinguish document consistency, learner-route walkthrough, saved-platform fidelity and runtime/pilot checks. Keep unavailable checks marked Needs verification.
 
-Each stage's proof check includes scoring its owned scorecard criteria 1 to 5 with evidence: stage 3 owns criteria 1, 7, 8, 10 and 14; stage 4 owns 3 and co-owns 17 and 18; stage 5 owns 2, 5, 6, 10, 13, 20 and 23 and co-owns 24; stage 6 owns 3, 4, 9, 11, 12, 14, 16, 17, 18, 19, 21, 22 and 24; stage 7 owns 15. Validation scores all 24 (Group A, Experience, 1 to 15; Group B, Dialogue and interaction, 16 to 24), runs the dialogue lint and the blind attribution test, and the build writes the scorecard into the case as the final author note. The scorecard lives in the case file's Quality scorecard section, after the Manuscript, with one column per revision of this case (Rev 1, Rev 2, ...) and never another case's name. A stage gate does not pass while an owned criterion scores 2 or less, unless the user accepts it explicitly.
+Quality model: the six qualities. Every stage check is a few questions answered by quoting the stage's artifact, not a numeric quota (the only numbers are the hook positions in Q1). A "no" or an unquotable answer blocks the gate until repaired or explicitly accepted by the user. Each quality is designed at the stage where it is created:
+
+- Q1 Hook and open loops: the case opens in the middle of the action: first character speaks within the first 3 items, the dilemma is felt within about 5 items, onboarding and orientation come after the hook, never before. Each episode plants at least one curiosity question and ends on an unresolved one (cliffhanger). Every loop opened is paid off later; an open-loop ledger tracks plant and payoff. Designed in stage 3 (cold-open plan, ledger start), stage 5 (cold open, cliffhangers, payoffs) and kept in stage 6.
+- Q2 One decision with a clock: the case is about a single contested professional decision, statable as one question by the end of episode 1, with a deadline or pressure. Two sensible experts would answer it differently. Stage 3.
+- Q3 Something changes every episode: new information, a twist or rising stakes forces the learner to re-think. An episode where nothing changes the decision is a lecture. Stage 3, carried by 5 and 6.
+- Q4 The framework is a tool, not a lecture: every key framework concept appears as something the learner uses to act or decide (a number to set, a lever to pull, a trap to spot), ideally before or instead of being explained. Stage 5 (concept-to-learner-action map), kept in stage 6.
+- Q5 Characters who want something from you: each character has an agenda, what they want from the learner and why giving it to them would be a plausible mistake. Agenda matters more than voice polish. Stage 4, kept in stage 6.
+- Q6 Something real to carry into class: each episode leaves the professor something to run live (a position to defend, a number, a role play, a negotiation, a debate). Stage 5, kept in stage 6.
+
+Alongside the six qualities, a rated visual layer check, V (0, 1 or 2; about one to three images per episode, an establishing image after the first character lines, evidence shown not told, one consistent style, alt text on every image; designed in stages 2, 3 and 5 and kept in 6; a 0 blocks Ready, a 1 is a reported finding, a deviation from the per-episode rule of thumb needs a recorded reason but a case with zero images still blocks), and a hygiene check (not a quality): credibility and continuity, meaning no contradictions, no author notes left in learner text, consistent names and business detail that holds up. Craft signals are reported and never gated: consequence of choices and branching, reaction to learner input, distinct voices, pacing and bubble-length variety, and opening length beyond the hook rule.
+
+Final review (stage 8, Validation) uses the Validation skill's scorecard v3: the six qualities rated 0, 1 or 2 with quoted evidence, hygiene, craft signals, and a side-by-side comparison against a reference case. The gate passes only when Q1, Q2, Q3 and Q4 are all rated 2 and V is at least 1; Q5, Q6 and V are rated and reported (a V of 1 is a finding, a V of 0 blocks). The scorecard lives in the case file's Quality scorecard section, after the Manuscript, with one column per revision of this case (Rev 1, Rev 2, ...) and never another case's name, and the build writes it into the case as the final author note. A stage gate does not pass while its stage check has an unaddressed "no", unless the user accepts it explicitly.
 
 ### Case file readability rules
 
-**TLDR in every section.** Every top-level section of the case file opens with a TLDR: three to six short bullets a human can read in thirty seconds, giving counts and names before any detail. World lists the cast (name and role, one line each), the organisations, the period, and the counts of evidence atoms and assets. Detailed beats lists the scenes with one line each, the item count, the badges, the roleplays and the total points. Learning objectives lists the objectives one line each. Framework lists its elements one line each. Basic outline lists scenes and tentpoles. Manuscript lists the scenes with item counts and a one-line hook each. Quality scorecard gives the total out of 120, the three lowest criteria and the confidence checks passed. Teaching notes gives debrief length, phases and the scoring line. Validation gives verdict and counts. Final build gives the case id and counts. The TLDR is written last, after the section is complete, and updated whenever the section changes.
+**TLDR in every section.** Every top-level section of the case file opens with a TLDR: three to six short bullets a human can read in thirty seconds, giving counts and names before any detail. World lists the cast (name and role, one line each), the organisations, the period, and the counts of evidence atoms and assets. Detailed beats lists the scenes with one line each, the item count, the badges, the roleplays and the total points. Learning objectives lists the objectives one line each. Framework lists its elements one line each. Basic outline lists scenes and tentpoles. Manuscript lists the scenes with item counts and a one-line hook each. Quality scorecard gives the six quality ratings, whether the gate passed and the confidence checks passed. Teaching notes gives debrief length, phases and the scoring line. Validation gives verdict and counts. Final build gives the case id and counts. The TLDR is written last, after the section is complete, and updated whenever the section changes.
 
 **Formatting.** The case file is Markdown. Use one heading level for each top-level section, the next level for its parts and the next for an entity such as a character card or a scene; Markdown tables for every register (cast overview, organisations, evidence ledger, asset register, badges, item-to-objective map, scorecard, findings); bold labels followed by short text for card fields; paragraphs of at most four lines. Do not fake structure with bold lines or manual numbering where a heading, list or table belongs. Fenced blocks in the Manuscript (knowledge bases, documents) are kept verbatim because the platform build reads them as written.
 
@@ -51,10 +62,10 @@ Everything created for a specific case lives in one folder for that case, so the
   - `assets/documents/` for exhibits, data tables and other learner-facing documents;
   - `assets/audio/` for voice memos and other audio;
   - `research/` for sources, interview notes and extended calculations;
-  - `reviews/` for lint output, blind-test results, scorecards and validation reports;
+  - `reviews/` for scorecards, reference-case comparisons and validation reports;
   - `build/` for platform payloads, build reports and fidelity checks;
   - `drafts/` for alternate or superseded drafts worth keeping.
-- **File names** start with the stable ID or name they belong to and say what they are (for example `helena-portrait.png`, `E1-S2-context.png`, `rev3-dialogue-lint.md`). No spaces, no generic names such as `image1.png`.
+- **File names** start with the stable ID or name they belong to and say what they are (for example `helena-portrait.png`, `E1-S2-context.png`, `rev3-scorecard.md`). No spaces, no generic names such as `image1.png`.
 - **The asset register points to the files.** Each asset row in the case file gives the file's path inside the case folder, and the platform URL or ID once it is uploaded.
 - **Nothing is left outside.** If a tool can only write to a temporary location, move the result into the case folder before the stage is saved, and say so if a file could not be moved. Do not store case files in the skill library, and do not mix two cases in one folder.
 
@@ -123,9 +134,9 @@ Skill: [Basic outline](../livecase-basic-outline/SKILL.md).
 
 Purpose: Shape the learner journey around a central dilemma and consequential tentpole events.
 
-Required output: A scene-by-scene outline in play order, with each scene's tentpole events, learner role, stakes, tasks, progression, estimated timing and planned evidence.
+Required output: A scene-by-scene outline in play order, with the decision question and clock, each episode's what-changes line, the cold-open plan, the open-loop ledger start, and each scene's tentpole events, learner role, stakes, tasks, progression, estimated timing and planned evidence.
 
-Proof check and quality control: Trace every tentpole to an objective, identify credible alternatives and check opening, development and payoff. Test whether the arc fits the audience and available time. Score owned scorecard criteria 1, 7, 8, 10, 14 (see Validation skill, Quality scorecard).
+Proof check and quality control: Trace every tentpole to an objective, identify credible alternatives and check opening, development and payoff. Test whether the arc fits the audience and available time. Stage check by quoted evidence: Q1 (cold-open plan, ledger), Q2 (decision question and clock) and Q3 (what changes per episode).
 
 Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 4, World building.
 
@@ -137,7 +148,7 @@ Purpose: Make the setting, people and decision evidence coherent and credible.
 
 Required output: A World section with setting and time, organisation(s) with decision rights and measures, the learner role in the world, a cast with one seven-group character card per character, a numeric model and data, an evidence ledger and an asset register.
 
-Proof check and quality control: Check facts, arithmetic, chronology, incentives and distinct voices. Separate source-supported facts, authorized fiction and assumptions. Verify that evidence can distinguish the proposed choices. Score owned scorecard criteria 3, 17, 18 (see Validation skill, Quality scorecard).
+Proof check and quality control: Check facts, arithmetic, chronology, incentives and distinct voices. Separate source-supported facts, authorized fiction and assumptions. Verify that evidence can distinguish the proposed choices. Stage check by quoted evidence: Q5 (every speaking character has an agenda and a plausible reason to give in).
 
 Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 5, Detailed outline and beats.
 
@@ -149,7 +160,7 @@ Purpose: Specify the ordered experience before writing full dialogue.
 
 Required output: A beat sheet identifying speaker or medium, evidence, learner action, consequence, objective, branch condition and timing.
 
-Proof check and quality control: Walk each route. Required learner evidence must appear before the dependent question on that route. Check branch joins, pacing, meaningful agency and asset dependencies. Score owned scorecard criteria 2, 5, 6, 10, 13, 20, 23 and, co-owned, 24 (see Validation skill, Quality scorecard).
+Proof check and quality control: Walk each route. Required learner evidence must appear before the dependent question on that route. Check branch joins, pacing, meaningful agency and asset dependencies. Stage check by quoted evidence: Q1 (cold open by item 3 and about item 5, cliffhangers, loop payoffs), Q4 (concept-to-learner-action map) and Q6 (class takeaway per episode).
 
 Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 6, Manuscript.
 
@@ -161,7 +172,7 @@ Purpose: Write the complete experience that learners will actually encounter.
 
 Required output: Full dialogue, questions, answer options, feedback, exhibits, roleplay specifications and branch directions, with private instructions separated.
 
-Proof check and quality control: Read every route as a learner. Prove answerability from prior visible evidence, recalculate numbers, inspect feedback and scoring, and check voice and pacing. Resolve essential missing assets before calling it build-ready. Score owned scorecard criteria 3, 4, 9, 11, 12, 14, 16, 17, 18, 19, 21, 22, 24 (see Validation skill, Quality scorecard). Run the dialogue lint and the blind attribution test on the draft and attach them.
+Proof check and quality control: Read every route as a learner. Prove answerability from prior visible evidence, recalculate numbers, inspect feedback and scoring, and check voice and pacing. Resolve essential missing assets before calling it build-ready. Stage check by quoted evidence that the planned Q1, Q4, Q5 and Q6 elements survived the writing. Report craft signals; they are not gates.
 
 Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 7, Teaching notes.
 
@@ -173,7 +184,7 @@ Purpose: Give educators a reliable way to prepare, facilitate and debrief this s
 
 Required output: Populated teaching notes, delivery guidance and a spoiler-free learner session sheet, linked to the manuscript revision.
 
-Proof check and quality control: Cross-check objectives, facts, choices, scores, roles, timing and resources against the manuscript. Verify that debrief guidance uses case evidence, explains trade-offs and supports transfer. Score owned scorecard criteria 15 (see Validation skill, Quality scorecard).
+Proof check and quality control: Cross-check objectives, facts, choices, scores, roles, timing and resources against the manuscript. Verify that debrief guidance uses case evidence, explains trade-offs and supports transfer. Report teaching-note usability as a craft signal; the educator can run the Q6 class takeaways from the notes alone.
 
 Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 8, Validation.
 
@@ -185,7 +196,7 @@ Purpose: Review the whole case and its educator materials before platform creati
 
 Required output: An evidence-based review, objective-to-interaction map, answerability table and prioritized repair record.
 
-Proof check and quality control: Review all routes and essential assets. Record findings with beat IDs and learner impact. Needs revision or material Needs verification blocks the build; recheck repairs and affected dependencies. Produce the full 24-criterion scorecard and delta, with the dialogue lint output and the blind attribution transcript attached, and run the confidence procedure before any external share.
+Proof check and quality control: Review all routes and essential assets. Record findings with beat IDs and learner impact. Needs revision or material Needs verification blocks the build; recheck repairs and affected dependencies. Produce the scorecard v3 (six qualities and the visual layer check V rated 0 to 2 with quoted evidence, hygiene, craft signals, side-by-side against a reference case) and its delta against the previous revision, and run the confidence procedure before any external share.
 
 Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 9, Final platform build.
 

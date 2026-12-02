@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Deterministic dialogue lint for LiveCase layout v2 manuscripts.
+"""Deterministic dialogue lint for LiveCase manuscripts (layout v2 and platform export).
 
 Python 3 standard library only. No network, no model calls.
 
 Usage:
   python3 -I dialogue_lint.py --input m.txt --out-json out.json --out-md out.md \
-      [--tells tells.json] [--signatures sigs.json] [--minutes N] [--variant-suffixes YONAB]
+      [--tells tells.json] [--signatures sigs.json] [--minutes N] [--variant-suffixes A-Z letters] \
+      [--non-character-senders "LiveCase Bot,Narrator,Bot"]
 """
 import argparse
 import json
@@ -17,17 +18,23 @@ from collections import Counter, OrderedDict
 
 # ---------------------------------------------------------------- parsing
 
-ID_RE = r"EP\d+-[A-Z0-9]+-[A-Za-z0-9]+"
+ID_RE = r"EP\d+-(?:[A-Z0-9]+-)?[A-Za-z0-9]+"
 HEADER_RE = re.compile(r"^\**(" + ID_RE + r")\s*·\s*([a-z-]+)\s*·\s*(.*?)\**\s*(\[.*)?$")
 HEADER_NOSENDER_RE = re.compile(r"^\**(" + ID_RE + r")\s*·\s*([a-z-]+)\**\s*(\[.*)?$")
 HEADER_LIKE_RE = re.compile(r"^\**EP\d+-\S*\s*·")
 SECTION_RE = re.compile(r"^#{2,4}\s*(SCENE|BRANCH|JOIN)\b(.*)$")
+COMMENT_RE = re.compile(r"^<!--.*?-->$")
+LEFTOVER_RE = re.compile(r"^_Leftover question data")
+CAST_HEAD_RE = re.compile(r"^##\s+Cast\s*$", re.I)
+H3_RE = re.compile(r"^###\s+(.+?)\s*$")
+EP_RE = re.compile(r"^(EP\d+)-")
 HEADING_RE = re.compile(r"^#{1,6}\s")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 EST_RE = re.compile(r"\[est\.\s*(\d+(?:\.\d+)?)\s*min\]", re.I)
 
 INPUT_PREFIXES = ("question-",)
 INPUT_TYPES = ("ai-chat",)
+DEFAULT_NON_CHARACTERS = ["LiveCase Bot", "Narrator", "Bot", "CaseBot"]
 
 
 class ParseError(Exception):
@@ -67,6 +74,9 @@ def parse_header(line):
     return None
 
 
+META_LABEL_RE = re.compile(r"^\**(?:Grading|Feedback(?: instructions)?|Instructor note|Scoring)\b[^:\n]*:\**", re.I)
+
+
 def extract_text(item):
     lines = [l for l in item["body_lines"]]
     t = item["type"]
@@ -88,8 +98,8 @@ def extract_text(item):
                     out.append(m.group(1))
                 continue
             if grab:
-                if not l.strip():
-                    break
+                if not l.strip() or META_LABEL_RE.match(l.strip()):
+                    break  # grading / feedback / instructor blocks are not the visible prompt
                 out.append(l.strip())
         return " ".join(out)
     if t.startswith("question-"):
@@ -107,6 +117,31 @@ def extract_options(item):
             if re.match(r"^\s*[-*]\s*\([a-zA-Z0-9]\)", l)]
 
 
+def _qualify_scenes(events):
+    """Scene ids like S1 repeat per episode in layout v2. When a scene id occurs in more than one
+    episode, qualify it ('EP1/S1') in scene events and items so per-scene counters never span episodes."""
+    ep_of_scene = {}
+    for idx, ev in enumerate(events):
+        if ev[0] == "scene":
+            nxt = next((e[1] for e in events[idx + 1:] if e[0] == "item"), None)
+            m = EP_RE.match(nxt["id"]) if nxt else None
+            ep_of_scene[idx] = m.group(1) if m else None
+    seen = {}
+    for idx, ev in enumerate(events):
+        if ev[0] == "scene":
+            seen.setdefault(ev[1], set()).add(ep_of_scene[idx])
+    dup = {sid for sid, eps in seen.items() if len(eps) > 1}
+    if not dup:
+        return
+    cur = None
+    for idx, ev in enumerate(events):
+        if ev[0] == "scene":
+            cur = ev[1] if ev[1] not in dup or not ep_of_scene[idx] else "%s/%s" % (ep_of_scene[idx], ev[1])
+            events[idx] = ("scene", cur) + tuple(ev[2:])
+        elif ev[0] == "item":
+            ev[1]["scene"] = cur
+
+
 def parse_manuscript(text):
     """Return list of events: ('scene', id, title, est), ('branch', name),
     ('join',), ('item', dict). Raises ParseError on header-like unparsed line."""
@@ -115,6 +150,10 @@ def parse_manuscript(text):
     scene = None
     branch = None
     fence = None
+    in_comment = False
+    skip_leftover = False
+    in_cast = False
+    cast = []
     for raw in text.splitlines():
         line = raw.rstrip("\r")
         fm = FENCE_RE.match(line)
@@ -126,6 +165,34 @@ def parse_manuscript(text):
             fence = fm.group(1)
             continue
         s = line.strip()
+        if in_comment:  # multi-line <!-- ... --> comment
+            if "-->" in s:
+                in_comment = False
+            continue
+        if s.startswith("<!--"):
+            if "-->" not in s:
+                in_comment = True
+            continue
+        if LEFTOVER_RE.match(s):  # platform leftover data: not learner-visible
+            skip_leftover = True
+            continue
+        if skip_leftover:
+            if not s:
+                skip_leftover = False
+                continue
+            if not (HEADING_RE.match(s) or parse_header(s) or HEADER_LIKE_RE.match(s)):
+                continue
+            skip_leftover = False
+        if CAST_HEAD_RE.match(s):
+            in_cast = True
+            continue
+        if in_cast:
+            hm = H3_RE.match(s)
+            if hm:
+                cast.append(hm.group(1))
+                continue
+            if re.match(r"^#{1,2}\s", s):
+                in_cast = False
         sm = SECTION_RE.match(s)
         if sm:
             current = None
@@ -160,6 +227,7 @@ def parse_manuscript(text):
             continue
         if current is not None:
             current["body_lines"].append(line)
+    _qualify_scenes(events)
     for ev in events:
         if ev[0] == "item":
             it = ev[1]
@@ -167,6 +235,8 @@ def parse_manuscript(text):
             it["options"] = extract_options(it)
     if not any(e[0] == "item" for e in events):
         raise ParseError("No item headers parsed (expected lines like '**EP1-S1-02 · message · Name**').")
+    if cast:
+        events.insert(0, ("cast", cast))
     return events
 
 
@@ -211,7 +281,7 @@ DEFAULT_TELLS = {
         "starts_remember_or_note_that": r"(?:^|[.!?]\s+)(?:Remember,|Note that)",
     },
     "triple_adjectives": True,
-    "multi_exclamation": True,
+    "multi_exclamation": False,  # house style often uses "!"; opt in with --tells
     "question_ending_share": 0.6,
     "question_ending_min_lines": 5,
 }
@@ -330,6 +400,7 @@ def simulate_paths(events):
         return out
 
     frontier = {INIT_STATE}
+    cur_ep = None
     in_group, group_start, group_ends = False, None, []
 
     def close_group():
@@ -353,7 +424,16 @@ def simulate_paths(events):
             else:
                 group_ends.append(frontier)
             frontier = set(group_start)
-        else:
+        elif k == "item":
+            ep = episode_of(ev[1])
+            if cur_ep is not None and ep != cur_ep and ep != "(none)":
+                if in_group:
+                    close_group()
+                for st in frontier:
+                    close(st)
+                frontier = {INIT_STATE}  # runs never span episodes
+            if ep != "(none)":
+                cur_ep = ep
             frontier = apply(frontier, ev[1])
     if in_group:
         close_group()
@@ -433,36 +513,15 @@ def find_runs(ids, wc, tol=SAMENESS_TOL):
     """Greedy, non-overlapping runs of adjacent messages whose word counts are all within
     +-tol of the first word count in the run. Returns list of (start_index, length)."""
     runs, i = [], 0
+    eps = [episode_of({"id": x}) for x in ids]
     while i < len(wc):
         j = i + 1
         base = wc[i]
-        while j < len(wc) and abs(wc[j] - base) <= tol * base:
+        while j < len(wc) and eps[j] == eps[i] and abs(wc[j] - base) <= tol * base:
             j += 1
         runs.append((i, j - i))
         i = j
     return runs
-
-
-def cadence_verdict(cv_all, under10_pct, over45_pct, sameness_pct, longest):
-    fails = []
-    if cv_all is None or cv_all < 0.6:
-        fails.append("CV %s is below 0.6" % cv_all)
-    if under10_pct < 15:
-        fails.append("only %s%% of bubbles under 10 words (need 15%%)" % under10_pct)
-    if over45_pct < 10:
-        fails.append("only %s%% of bubbles over 45 words (need 10%%)" % over45_pct)
-    if longest >= 4:
-        fails.append("run of %d same-length bubbles (need none of 4 or more)" % longest)
-    severe = []
-    if cv_all is None or cv_all < 0.45:
-        severe.append("CV %s is under 0.45" % cv_all)
-    if sameness_pct > 60:
-        severe.append("sameness share %s%% is over 60%%" % sameness_pct)
-    if longest >= 6:
-        severe.append("run of %d same-length bubbles (6 or more)" % longest)
-    if severe:
-        return 1, severe + [f for f in fails if f not in severe]
-    return (5 if not fails else 3), fails
 
 
 def cadence_block(msgs):
@@ -492,7 +551,6 @@ def cadence_block(msgs):
     under10, over45 = hist["under_10"]["share_pct"], pct(sum(1 for w in wc if w > 45), n)
     cv_all = cv(wc)
     sameness = pct(same_n, n)
-    score, failing = cadence_verdict(cv_all, under10, over45, sameness, longest[1])
     return {
         "scope": "message items only; lines = ceil(words / %d), minimum 1" % WORDS_PER_LINE,
         "messages": n,
@@ -511,8 +569,7 @@ def cadence_block(msgs):
                  "runs_of_4_or_more": len(big), "runs": big},
         "scene_patterns": pat_out,
         "flat_scenes": [p["scene"] for p in pat_out if p["flat"]],
-        "verdict_criterion_24": {"score": score, "failing_conditions": failing,
-                                 "note": "Mechanical anchor (5/3/1); the reviewer decides the final score."},
+        "note": "Reported data only. Cadence and short-bubble figures are craft signals, never a pass/fail verdict.",
     }
 
 
@@ -529,7 +586,9 @@ def line_flags(t):
     return {"q": "?" in t, "x": "!" in t, "e": ("..." in t or "…" in t)}
 
 
-def analyse(events, tells_cfg, signatures=None, minutes=None, suffixes="YONAB", fillers=None):
+def analyse(events, tells_cfg, signatures=None, minutes=None, suffixes="ABCDEFGHIJKLMNOPQRSTUVWXYZ", fillers=None, non_characters=None, flashback_ids=None):
+    non_characters = list(non_characters) if non_characters is not None else list(DEFAULT_NON_CHARACTERS)
+    cast = next((e[1] for e in events if e[0] == "cast"), [])
     items = [e[1] for e in events if e[0] == "item"]
     seq = [i for i in items if i["type"] != "author-note"]
     msgs = [i for i in items if i["type"] == "message"]
@@ -675,34 +734,319 @@ def analyse(events, tells_cfg, signatures=None, minutes=None, suffixes="YONAB", 
         "reaction_to_learner": reaction,
         "scenes": scene_table,
         "cadence": cadence_block(msgs),
+        "hook": hook_block(seq, non_characters),
+        "hygiene": hygiene_block(items, cast, non_characters),
+        "timeline": timeline_block(events, flashback_ids),
     }
-    result["scorecard_hints"] = scorecard_hints(result)
     return result
 
 
-def scorecard_hints(r):
-    """Mechanical suggestions for the reviewer. Not scores."""
-    rate = r["ai_tells"]["per_100_message_lines"]
-    c16 = 5 if rate < 3 else (3 if rate <= 8 else 1)
-    cv_all = r["overall"]["words_cv"] or 0
-    viol = r["consecutive_same_speaker"]["count"]
-    med, mx = r["overall"]["words_median"], r["overall"]["words_max"]
-    ag = r["learner_agency"]
+# ---------------------------------------------------------------- hook block
+
+def base_name(sender):
+    """'Vijay Chowdhury, VP Engineering' -> 'Vijay Chowdhury'; drops parentheticals."""
+    if not sender:
+        return ""
+    n = re.sub(r"\s*\(.*?\)", "", sender.split(",")[0])
+    return n.strip()
+
+
+def is_non_character(sender, non_chars):
+    n = base_name(sender).lower()
+    return n == "" or n in {c.strip().lower() for c in non_chars}
+
+
+def episode_of(it):
+    m = EP_RE.match(it["id"])
+    return m.group(1) if m else "(none)"
+
+
+def hook_block(seq, non_chars):
+    """Indexes are 1-based positions in document order among visible items (author-notes excluded).
+    Items in BRANCH sections are counted in document order, so alternative branches inflate the count."""
+    def first(pred, items):
+        for i, it in enumerate(items, 1):
+            if pred(it):
+                return {"index": i, "items_before": i - 1, "id": it["id"], "type": it["type"],
+                        "sender": it["sender"]}
+        return None
+
+    def char_speaks(it):
+        return it["type"] in ("message", "voice-memo") and not is_non_character(it["sender"], non_chars)
+
+    eps = OrderedDict()
+    for it in seq:
+        eps.setdefault(episode_of(it), []).append(it)
+    per_ep = OrderedDict()
+    for ep, its in eps.items():
+        per_ep[ep] = {"items": len(its),
+                      "first_item_type": its[0]["type"], "last_item_type": its[-1]["type"],
+                      "last_item_id": its[-1]["id"],
+                      "first_character_message": first(char_speaks, its),
+                      "first_learner_input": first(is_input, its),
+                      "voice_memos": sum(i["type"] == "voice-memo" for i in its),
+                      "meetings": sum(i["type"] == "meeting" for i in its),
+                      "ai_chats": sum(i["type"] == "ai-chat" for i in its),
+                      "images": sum(i["type"] in ("image", "context-image") for i in its),
+                      "gifs": sum(i["type"] == "gif" for i in its),
+                      "videos": sum(i["type"] == "video" for i in its)}
     return {
-        "note": "Mechanical anchors only; the reviewer decides the final score.",
-        "16_ai_tells": {"per_100": rate, "anchor": c16},
-        "19_rebuttal_and_speaker_order": {"consecutive_violations": viol,
-                                          "anchor_5_met": viol == 0,
-                                          "note": "Rebuttal engagement is reviewer judgement; this covers consecutive-speaker violations only."},
-        "24_variance_and_cadence": {"cv": cv_all, "anchor": r["cadence"]["verdict_criterion_24"]["score"],
-                                    "failing_conditions": r["cadence"]["verdict_criterion_24"]["failing_conditions"]},
-        "21_bubble_length": {"median": med, "max": mx,
-                             "anchor_5_met": med is not None and med <= 40 and mx <= 90},
-        "23_agency": {"longest_run": ag["longest_non_input_run"]["length"],
-                      "inputs_per_10_min": ag["inputs_per_10_min"],
-                      "anchor_5_met": ag["longest_non_input_run"]["length"] <= 4 and
-                      (ag["inputs_per_10_min"] or 0) >= 2},
-        "18_fillers": "Reviewer judgement: see fillers.per_character and shared_by_two_or_more.",
+        "non_character_senders": list(non_chars),
+        "counting": "1-based position in document order among visible items (author-notes excluded)",
+        "first_character_message": first(char_speaks, seq),
+        "first_learner_input": first(is_input, seq),
+        "per_episode": per_ep,
+    }
+
+
+# ---------------------------------------------------------------- hygiene block
+
+AT_RE = re.compile(r"(?<![\w.])@[A-Za-z][\w.-]*")
+BRACKET_RE = re.compile(r"\[[^\]\n]{1,200}\](?!\()")
+MARKER_RE = re.compile(r"\b(TODO|TBD|YADA)\b")
+MEDIA_LINE_RE = re.compile(r"^\[(?:Image|GIF|Video|Audio|Link|File|Document)\b", re.I)
+BADGE_TAIL_RE = re.compile(r"\s*(?:→|->)\s*\[.*\]\s*$")
+# Manuscript layout v2 notation (not author notes): option outcome, score/badge/gate/voice/limit/est tags.
+LAYOUT_TAG_RE = re.compile(
+    r"\[(?:scores?|gate|voice|limit|est\.?|grants badge|unscored|scored)\b[^\]\n]*\]"
+    r"|\[[A-Z][\w ]{0,40}:\s*-?\d+(?:\.\d+)?\]"
+    r"|\[[A-Z][\w ]{0,40}\s+max\s+\d+\]", re.I)
+OUTCOME_RE = re.compile(r"(?:→|->)\s*(?:BEST|REASONABLE|POOR)\b|\(correct\)")
+# Deprecated scoring flag: "(correct)" on an option, or isCorrect/correct/shouldScore set true in platform data.
+DEPRECATED_CORRECT_RE = re.compile(r"\(correct\)|\b(?:isCorrect|shouldScore|correct)\b[\"']?\s*[:=]\s*(?:true|yes)\b", re.I)
+LABEL_LINE_RE = re.compile(r"^\**(?:Feedback|Instructor note|Grading|Feedback instructions|Scoring)\b[^:\n]*:\**\s*", re.I)
+
+
+def strip_layout(t):
+    t = LAYOUT_TAG_RE.sub("", t)
+    t = OUTCOME_RE.sub("", t)
+    return t.strip()
+
+
+def visible_text_lines(it):
+    """(label, text) chunks of learner-visible text for hygiene checks."""
+    if it["type"] == "author-note":
+        return []
+    out = []
+    if it["type"] in ("message", "voice-memo", "ai-chat") or it["type"].startswith("question-"):
+        out.append(it["text"])
+        out.extend(BADGE_TAIL_RE.sub("", o) for o in it["options"])
+    else:
+        in_instr = False
+        for l in it["body_lines"]:
+            t = l.strip()
+            if not t:
+                in_instr = False
+                continue
+            if re.match(r"^\**Instructor note\b", t, re.I):
+                in_instr = True  # instructor notes are not learner-visible
+            if in_instr or MEDIA_LINE_RE.match(t) or t.startswith("_data:"):
+                continue
+            out.append(LABEL_LINE_RE.sub("", t))
+    return [c for c in (strip_layout(x) for x in out) if c]
+
+
+def edit_distance(a, b, cap=3):
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def _close(a, b):
+    """Near-duplicate test for two different name strings."""
+    a, b = a.lower(), b.lower()
+    if a == b:
+        return False
+    m = min(len(a), len(b))
+    if m < 5:
+        return False
+    d = edit_distance(a, b)
+    return d <= (2 if m >= 6 else 1)
+
+
+NAME_TOKEN_RE = re.compile(r"(?<![\w'’])([A-ZÀ-Ý][a-zà-ÿ'’-]{3,})")
+SENT_START_RE = re.compile(r"(?:^|[.!?…]\s+|[\"“‘(]\s*)$")
+
+
+UNSUPPORTED_QUESTION_TYPES = ("question-allocated-balance",)
+
+
+def hygiene_block(items, cast, non_chars):
+    notes, seen_notes = [], set()
+    for it in items:
+        for chunk in visible_text_lines(it):
+            for rx, kind in ((AT_RE, "@mention"), (BRACKET_RE, "[bracketed note]"), (MARKER_RE, "marker")):
+                for m in rx.finditer(chunk):
+                    if kind == "[bracketed note]" and re.match(r"\[(?:Emoji|Image|GIF)\b", m.group(0), re.I):
+                        continue  # platform renderings of emoji/media, not notes
+                    key = (it["id"], kind, m.group(0))
+                    if key in seen_notes:
+                        continue
+                    seen_notes.add(key)
+                    notes.append({"id": it["id"], "type": it["type"], "kind": kind, "matched": m.group(0)})
+    deprecated = []
+    for it in items:
+        if it["type"] == "author-note":
+            continue
+        raw = [it.get("text") or ""] + list(it.get("options") or []) + list(it.get("body_lines") or [])
+        hit = next((m.group(0) for r in raw for m in [DEPRECATED_CORRECT_RE.search(r)] if m), None)
+        if hit:
+            deprecated.append({"id": it["id"], "type": it["type"], "matched": hit})
+    unsupported = [{"id": it["id"], "type": it["type"]} for it in items if it["type"] in UNSUPPORTED_QUESTION_TYPES]
+    senders = OrderedDict()
+    for it in items:
+        if it["type"] != "author-note" and not is_non_character(it["sender"], non_chars):
+            senders.setdefault(base_name(it["sender"]), []).append(it["id"])
+    cast_names = [base_name(c) for c in cast if not is_non_character(c, non_chars)]
+    known = list(OrderedDict.fromkeys(cast_names + list(senders)))
+    dup = []
+    names = list(senders)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if _close(a, b):
+                dup.append({"kind": "sender vs sender", "a": a, "b": b,
+                            "ids": senders[a][:3] + senders[b][:3]})
+    if cast_names:
+        for sname, ids in senders.items():
+            if sname in cast_names:
+                continue
+            for c in cast_names:
+                if _close(sname, c):
+                    dup.append({"kind": "sender vs cast", "a": sname, "b": c, "ids": ids[:3]})
+    tokens = {}
+    for n in known:
+        for tkn in n.split():
+            if len(tkn) >= 5:
+                tokens.setdefault(tkn.lower(), tkn)
+    seen = set()
+    for it in items:
+        for chunk in visible_text_lines(it):
+            for m in NAME_TOKEN_RE.finditer(chunk):
+                tkn = re.sub(r"['’]s?$", "", m.group(1))
+                if SENT_START_RE.search(chunk[:m.start()]) or tkn.lower() in tokens:
+                    continue
+                for low, orig in tokens.items():
+                    if _close(tkn, low) and (it["id"], tkn) not in seen:
+                        seen.add((it["id"], tkn))
+                        dup.append({"kind": "mentioned name vs cast", "a": tkn, "b": orig, "ids": [it["id"]]})
+    return {
+        "author_note_markers": notes,
+        "author_note_marker_count": len(notes),
+        "unsupported_question_types": unsupported,
+        "unsupported_question_type_count": len(unsupported),
+        "deprecated_correct_flags": deprecated,
+        "deprecated_correct_flag_count": len(deprecated),
+        "near_duplicate_names": dup,
+        "near_duplicate_name_count": len(dup),
+        "cast_names_used": known,
+        "note": "Candidates for a human check, not verdicts: confirm each hit is a real leak or misspelling.",
+    }
+
+
+# ---------------------------------------------------------------- timeline block
+
+NUM_WORDS = ("one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+             "sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|a|an|a couple of|several")
+CLOCK_RE = re.compile(r"(?<![\d:.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])")
+DURATION_RE = re.compile(r"\b(?:\d+|(?:%s))[\s-]+(?:years?|months?|weeks?|days?)\b" % NUM_WORDS, re.I)
+WEEKDAY_RE = re.compile(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b")
+RELDAY_RE = re.compile(r"\b(?:yesterday|tomorrow|tonight|last (?:night|week|month|year)|next (?:week|month|year))\b", re.I)
+TIME_KINDS = ((CLOCK_RE, "clock time"), (DURATION_RE, "duration"), (WEEKDAY_RE, "weekday"), (RELDAY_RE, "relative day"))
+
+
+REF_BEFORE_RE = re.compile(r"(?:\b(?:before|until|till|by|after|from|since|around|at the|for the|"
+                           r"(?:call|meeting|deadline|appointment|session|sync|standup|slot|due)\s+(?:at|is at|by)|"
+                           r"(?:call|meeting|deadline|appointment)s?\s+(?:is|are)?)\s+(?:the\s+)?)$", re.I)
+REF_AFTER_RE = re.compile(r"^\s*(?:am|pm)?\s*(?:call|meeting|deadline|appointment|slot|sync|standup|session|cut-?off)\b", re.I)
+
+
+PRESENT_LEAD_RE = re.compile(r"(?:\bit(?:'s|\s+is)|\bthe\s+time\s+is|\bnow\s+(?:is\s+)?|\btime:)\s*$", re.I)
+SPOKEN_TYPES = ("message", "voice-memo", "ai-chat")
+
+
+def is_present_stamp(chunk, m, typ="context"):
+    """True only if the clock time at match m states the current moment: 'It is 21:47', "It's 08:44", or a
+    time that opens a context/setting item or a scene header ('21:47 on Wednesday'). Deadlines and references
+    (preceded by before/until/by/at the/for the/after/from/call at/meeting at, or followed by
+    call/meeting/deadline) and times inside characters' messages or answer options are not present stamps."""
+    before = chunk[max(0, m.start() - 30):m.start()]
+    if REF_BEFORE_RE.search(before) or REF_AFTER_RE.match(chunk[m.end():m.end() + 20]):
+        return False
+    if PRESENT_LEAD_RE.search(before):
+        return True
+    opens = not chunk[:m.start()].strip()
+    return opens and not (typ in SPOKEN_TYPES or typ.startswith("question-"))
+
+
+def timeline_block(events, flashback_ids=None):
+    """Learner-visible time expressions per item and scene header (all listed as claims), plus present-time
+    stamps that go backwards inside an episode along one path (a hit). Only a clock time that states the
+    current moment counts as a present-time stamp (see is_present_stamp); deadlines and references are listed
+    as 'other time references'. A stamp is forward if later than the previous one, or at most 12 hours behind
+    it numerically-wrapped (22:00 then 08:30 is the next morning); a smaller drop (08:44 then 08:30) is
+    flagged. Sibling BRANCH sections are alternatives: each starts from the state before the group, and after
+    the group the state is the one from before it. Items in flashback_ids are reported but not ordered."""
+    flash = set(flashback_ids or [])
+    claims, backwards = [], []
+    last = {}
+    in_group, group_start = False, None
+
+    def visit(iid, typ, ep, chunks):
+        for chunk in chunks:
+            found = []
+            for rx, kind in TIME_KINDS:
+                for m in rx.finditer(chunk):
+                    found.append((m.start(), kind, m))
+            for _, kind, m in sorted(found, key=lambda f: f[0]):
+                text = m.group(0)
+                present = kind == "clock time" and is_present_stamp(chunk, m, typ)
+                claims.append({"id": iid, "episode": ep, "type": typ, "kind": kind, "matched": text,
+                               "present_stamp": present,
+                               "context": chunk[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")})
+                if not present or iid in flash:
+                    continue
+                h, mi = text.split(":")
+                mins = int(h) * 60 + int(mi)
+                prev = last.get(ep)
+                if prev is not None and (mins - prev[0]) % 1440 > 720:
+                    backwards.append({"episode": ep, "from": prev[1], "from_id": prev[2], "to": text, "id": iid})
+                last[ep] = (mins, text, iid)
+
+    for ev in events:
+        k = ev[0]
+        if k in ("scene", "join"):
+            if in_group:
+                last, in_group = group_start, False
+            if k == "scene":
+                m = EP_RE.match(ev[1] or "")
+                visit(ev[1], "scene-header", m.group(1) if m else "?", [ev[2] or ""])
+        elif k == "branch":
+            if not in_group:
+                in_group, group_start = True, dict(last)
+            last = dict(group_start)
+        elif k == "item":
+            it = ev[1]
+            m = EP_RE.match(it["id"])
+            visit(it["id"], it["type"], m.group(1) if m else "?", visible_text_lines(it))
+    return {
+        "claims": claims,
+        "claim_count": len(claims),
+        "present_stamp_count": sum(c["present_stamp"] for c in claims),
+        "backwards_clock_times": backwards,
+        "backwards_clock_count": len(backwards),
+        "flashback_ids": sorted(flash),
+        "note": ("Reported data for the reviewer's timeline: build it from these learner-visible claims and flag "
+                 "contradictions, impossible sequences and claims whose anchor the learner never sees. Only clock "
+                 "times that state the present moment are ordered; deadlines and references (before/until/by/at the/"
+                 "call at, or followed by call/meeting/deadline) are listed as other time references. Sibling BRANCH "
+                 "sections are alternatives, not a sequence. A backwards present-time stamp is a hygiene hit unless "
+                 "the item is a flashback (--flashback-ids); the reviewer confirms."),
     }
 
 
@@ -786,29 +1130,62 @@ def render_md(r, src, minutes):
     a("| Scene | Bubbles | Pattern | Flat |\n|---|---|---|---|")
     for p in cd["scene_patterns"]:
         a("| %s | %d | %s | %s |" % (p["scene"], p["bubbles"], p["pattern"], "FLAT" if p["flat"] else ""))
-    vd = cd["verdict_criterion_24"]
-    a("\n**Criterion 24 verdict: %d.** Failing conditions: %s." % (vd["score"], "; ".join(vd["failing_conditions"]) or "none"))
-    h = r["scorecard_hints"]
-    a("\n## Scorecard hints (mechanical, reviewer decides)\n")
-    a("- 16: %s per 100 -> anchor %s" % (h["16_ai_tells"]["per_100"], h["16_ai_tells"]["anchor"]))
-    a("- 19: consecutive-speaker violations %s -> 5 met: %s" % (h["19_rebuttal_and_speaker_order"]["consecutive_violations"], h["19_rebuttal_and_speaker_order"]["anchor_5_met"]))
-    a("- 24: CV %s -> anchor %s; failing: %s" % (h["24_variance_and_cadence"]["cv"], h["24_variance_and_cadence"]["anchor"], "; ".join(h["24_variance_and_cadence"]["failing_conditions"]) or "none"))
-    a("- 21: median %s, max %s -> 5 met: %s" % (h["21_bubble_length"]["median"], h["21_bubble_length"]["max"], h["21_bubble_length"]["anchor_5_met"]))
-    a("- 23: longest run %s, inputs/10min %s -> 5 met: %s" % (h["23_agency"]["longest_run"], h["23_agency"]["inputs_per_10_min"], h["23_agency"]["anchor_5_met"]))
-    a("- 18: %s" % h["18_fillers"])
+    a("\n_Cadence, short-bubble and tell figures are reported data and craft signals, not pass/fail verdicts._")
+    hk = r["hook"]
+    a("\n## 10. Hook (opening)\n")
+    a("_%s. Non-character senders: %s._\n" % (hk["counting"], ", ".join(hk["non_character_senders"]) or "none"))
+    for label, key in (("First character message", "first_character_message"), ("First learner input", "first_learner_input")):
+        v = hk[key]
+        a("- %s: %s" % (label, "none found" if not v else "item #%d (%s, %s, sender %s), %d items before" % (v["index"], v["id"], v["type"], v["sender"] or "none", v["items_before"])))
+    a("\n| Episode | Items | First type | Last type | First character msg # | First input # | Voice memos | Meetings | AI chats | Images | Gifs | Videos |\n|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for ep, v in hk["per_episode"].items():
+        fc, fi = v["first_character_message"], v["first_learner_input"]
+        a("| %s | %d | %s | %s | %s | %s | %d | %d | %d | %d | %d | %d |" % (ep, v["items"], v["first_item_type"], v["last_item_type"], fc["index"] if fc else "-", fi["index"] if fi else "-", v["voice_memos"], v["meetings"], v["ai_chats"], v["images"], v["gifs"], v["videos"]))
+    hy = r["hygiene"]
+    a("\n## 11. Hygiene\n")
+    a("_%s_\n" % hy["note"])
+    a("Author-note markers in learner-visible text: %d" % hy["author_note_marker_count"])
+    for n in hy["author_note_markers"]:
+        a("- %s (%s): %s `%s`" % (n["id"], n["type"], n["kind"], n["matched"].replace("`", "'")))
+    a("\nUnsupported question type (blocker): %d" % hy["unsupported_question_type_count"])
+    for n in hy["unsupported_question_types"]:
+        a("- HIT %s: unsupported question type `%s`" % (n["id"], n["type"]))
+    a("\nDeprecated correct flag (blocker; scoring is by characteristic values only): %d" % hy["deprecated_correct_flag_count"])
+    for n in hy["deprecated_correct_flags"]:
+        a("- HIT %s (%s): deprecated correct flag `%s`" % (n["id"], n["type"], n["matched"]))
+    a("\nNear-duplicate names: %d" % hy["near_duplicate_name_count"])
+    for n in hy["near_duplicate_names"]:
+        a("- %s: `%s` vs `%s` (%s)" % (n["kind"], n["a"], n["b"], ", ".join(n["ids"])))
+    tl = r["timeline"]
+    a("\n## 12. Timeline claims (learner-visible)\n")
+    a("_%s_\n" % tl["note"])
+    a("Time claims: %d (present-time stamps: %d). Present-time stamps going backwards (hits): %d" % (
+        tl["claim_count"], tl["present_stamp_count"], tl["backwards_clock_count"]))
+    for b in tl["backwards_clock_times"]:
+        a("- HIT %s: %s (%s) then %s (%s)" % (b["episode"], b["from"], b["from_id"], b["to"], b["id"]))
+    a("\nOther time references (for review): all table rows with Present stamp = no.")
+    if tl["claims"]:
+        a("\n| Episode | Item | Type | Kind | Claim | Present stamp | Context |\n|---|---|---|---|---|---|---|")
+        for c in tl["claims"]:
+            a("| %s | %s | %s | %s | %s | %s | %s |" % (c["episode"], c["id"], c["type"], c["kind"], c["matched"],
+                                                    "yes" if c["present_stamp"] else "no", c["context"].replace("|", "/")))
     return "\n".join(L) + "\n"
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Deterministic dialogue lint for LiveCase layout v2 manuscripts.")
+    ap = argparse.ArgumentParser(description="Deterministic dialogue lint for LiveCase manuscripts (layout v2 and platform export).")
     ap.add_argument("--input", required=True)
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--tells")
     ap.add_argument("--signatures")
     ap.add_argument("--minutes", type=float)
-    ap.add_argument("--variant-suffixes", default="YONAB",
-                    help="uppercase id suffix letters that mark a learner-specific variant (default YONAB)")
+    ap.add_argument("--non-character-senders", default=",".join(DEFAULT_NON_CHARACTERS),
+                    help="comma-separated sender names treated as non-characters (bot, narrator); empty sender always is")
+    ap.add_argument("--variant-suffixes", default="ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                    help="uppercase id suffix letters that mark a learner-specific variant (default A-Z)")
+    ap.add_argument("--flashback-ids", default="",
+                    help="comma-separated item ids that are flashbacks; their clock times are not checked for going backwards")
     args = ap.parse_args(argv)
     try:
         with open(args.input, encoding="utf-8-sig") as f:
@@ -822,7 +1199,9 @@ def main(argv=None):
     except (ParseError, OSError, ValueError) as e:
         print("dialogue_lint error: %s" % e, file=sys.stderr)
         return 2
-    res = analyse(events, cfg, sigs, args.minutes, args.variant_suffixes)
+    res = analyse(events, cfg, sigs, args.minutes, args.variant_suffixes,
+                  non_characters=[x.strip() for x in args.non_character_senders.split(",") if x.strip()],
+                  flashback_ids=[x.strip() for x in args.flashback_ids.split(",") if x.strip()])
     with open(args.out_json, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
     with open(args.out_md, "w", encoding="utf-8") as f:

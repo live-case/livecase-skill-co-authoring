@@ -76,6 +76,7 @@ Read [the portable example reference](references/examples.md) for source details
 - Source-of-truth check: the case file path and reviewed revision are recorded; this stage's output, quality findings and approval status are saved and read back; the Resume checkpoint points to the next stage's current inputs. Unsaved work is explicitly provisional and is not marked complete.
 - The Progress table in Document control shows this stage's true status, and Now, Next step and Next skill are current.
 
+- Case title check: the title in the case file is `<Story name> | <Teaching topic>` (each 1 to 4 words, at most about 60 characters) and the teaching topic names the discipline these objectives teach, or a one-line reason for deviating is recorded.
 - Every objective has an observable task and success evidence suited to the audience.
 - Scope fits the proposed time, including thinking and debrief time; estimates are labeled.
 - Prior knowledge and delivery assumptions are explicit. Emotional goals are not presented as measured outcomes.

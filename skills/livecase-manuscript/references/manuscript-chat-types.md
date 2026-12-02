@@ -9,9 +9,9 @@
 
 ## Manuscript deliverable
 
-A manuscript is a complete ordered Markdown script, not an outline, a teaching-note summary or JSON. It reads like a script: every item shows who speaks, what they say and the chat type, and items follow layout v2, defined under Item layout v2 below. Each item opens with a header line, **\<ID\> · \<chat type\> · \<Sender\>**, followed by optional bracket tags, and sits under an episode and scene heading (with any branch condition in a BRANCH heading). Hard rule: every question item (multiple choice, text, dropdown, checkboxes, ranking, matrix, range, allocated balance, randomizer, popup) and every browser document is sent by a named character from the cast, in the Sender position of the header. Questions are never asked by the learner, a narrator, "the system" or a LiveCase bot; only context items (and context-image and author-note) may be narration. The build sets from\_id (a character \_id) on every one of them. A question or document without a character sender is a blocker, not a style note. Include exact dialogue, document contents, question stems and options with their scores, feedback, assessment rules and asset specifications. Do not fabricate platform IDs. Use stable authoring IDs and display names here; the final build maps them to real returned IDs.
+A manuscript is a complete ordered Markdown script, not an outline, a teaching-note summary or JSON. It reads like a script: every item shows who speaks, what they say and the chat type, and items follow layout v2, defined under Item layout v2 below. Each item opens with a header line, **\<ID\> · \<chat type\> · \<Sender\>**, followed by optional bracket tags, and sits under an episode and scene heading (with any branch condition in a BRANCH heading). Hard rule: every question item (multiple choice, text, dropdown, checkboxes, ranking, matrix, range, randomizer, popup) and every browser document is sent by a named character from the cast, in the Sender position of the header. Questions are never asked by the learner, a narrator, "the system" or a LiveCase bot; only context items (and context-image and author-note) may be narration. The build sets from\_id (a character \_id) on every one of them. A question or document without a character sender is a blocker, not a style note. Include exact dialogue, document contents, question stems and options with their scores, feedback, assessment rules and asset specifications. Do not fabricate platform IDs. Use stable authoring IDs and display names here; the final build maps them to real returned IDs.
 
-Scene headings are author bookmarks, not visible chapter announcements. Begin each episode with concise role, organization, location and moment grounding. The source pipeline uses a Setting block beginning "You are" in scene 1; later scenes continue through meaningful messages, evidence or actions. A visible bridge is useful only when it adds a real time/location change or necessary setup. Follow method-specific opening order only for the selected method.
+The episode heading carries the internal id (EP1) and, after the colon, the learner-facing episode title, which is the bare name only ("Two Stories"): never start it with EP1, Episode 1, E1, Part 1 or a number, because the platform numbers episodes itself and the title becomes the section title at build. Scene headings are author bookmarks, not visible chapter announcements. Begin each episode with concise role, organization, location and moment grounding. The source pipeline uses a Setting block beginning "You are" in scene 1; later scenes continue through meaningful messages, evidence or actions. A visible bridge is useful only when it adds a real time/location change or necessary setup. Follow method-specific opening order only for the selected method.
 
 ## Chat types and their use
 
@@ -20,18 +20,18 @@ Scene headings are author bookmarks, not visible chapter announcements. Begin ea
 | author-note | Header without sender; plain text flagged as invisible to learners. Private scene bookmark, metadata or unresolved dependency. | Never the sole location of required learner evidence. |
 | context | Header without sender; a \> blockquote. Visible role grounding, time/location change, neutral setup or debrief framing. | Concise second person, present tense; avoid repeating the next message. |
 | message | Header with sender; the character's exact words in quotes on the next line. | No stage directions, narrated gestures or descriptions of speech. Introduce the person's role naturally. |
-| meeting | One **Meeting (hosted by X): Title** line with - Speaker: "..." lines. An observed multi-character exchange with host and alternating named speakers. | Learner watches rather than participates. Use separate messages for brief exchanges. Check converter constraints before choosing a wrapper. |
-| voice-memo | **Voice memo from X:** "transcript". Actual first-person spoken words and sender. Header carries the tag \[voice: \<label or brief\>\]. | Supply a transcript; do not write "she explains the problem." Voice-specific acting tags need verified renderer support. The sender must have a voice assigned on the platform or the memo stays silent. |
+| meeting | One **Meeting (hosted by X): Title** line with - Speaker: "..." lines. An observed multi-character exchange with host and alternating named speakers; each speaker is a cast character with a voice brief. Max 100 lines, 10 minutes. Preferred way to deliver context (briefing, backstory, two sides arguing) instead of long text exposition. | Learner watches rather than participates. Use separate messages for brief exchanges. Every speaker must be a cast character (the build maps them to characterId). Meeting audio is generated in the web app, not by the connector. |
+| voice-memo | **Voice memo from X:** "transcript". Actual first-person spoken words and sender. Header carries the tag \[voice: \<label or brief\>\]. Preferred for fast, personal context delivery (a briefing, a late-night worry) instead of long text. | Supply a transcript; do not write "she explains the problem." Voice-specific acting tags need verified renderer support. The sender must have a voice assigned on the platform or the memo stays silent. |
 | alert | ⚠️ ALERT from X (type): exact text. Urgent in-world notification with source and severity. | Use a plausible source and a consequential reason for urgency. |
 | browser | Header with sender; title: line, summary: line (one sentence), then a markdown or html fenced block holding the exact content. Report, memo, email, evidence table, framework card or slide-like document. | Decision-critical numbers and assumptions are present as text, with decision-critical numbers in tables. No invented "slide" payload type. |
 | context-image | Header without sender; alt:, prompt: and asset: lines. Source-less environment or world anchor. | Essential evidence cannot exist only in an image. |
-| image | Header with sender; alt:, prompt: and asset: lines (file or status). Image shown or sent by a character. | A generation prompt does not mean the asset exists. |
-| emoji / gif | Header with sender; the character's reaction with a meaningful emotional purpose. | Avoid filler; GIF selectors and supported values depend on the runtime. |
-| question-multiple-choice | Header with sender and scores tag; question text; option lines with outcome, \[Characteristic: value\], \[grants badge: ...\] and (correct); **Feedback:**, optional **Instructor note:**. | Ask the stem once. Shared static feedback must work after any option. Use the approved method's scores. |
+| image | Header with sender; alt: (learner-visible accessibility text), prompt: (in the case's recorded visual style), optional caption: and asset: lines (file or status). Image shown or sent by a character: a photo of the key object, a screenshot, a chart, a dashboard, a stage graphic, an establishing shot. Platform data: `image`, `size`, `alt`, `imagePrompt`, `copyright`, `sourceUrl`, `evidenceUrl`, `noFrom`; the sender is the chat's from_id (`noFrom` hides it). | A generation prompt does not mean the asset exists. Missing alt text is a hygiene finding. Decision-critical numbers also exist as text. |
+| emoji / gif | Header with sender; the character's reaction with a meaningful emotional purpose; for a gif an `emotion:` line (one of the emotions in references/gif-emotions.md) and an alt: line; the gif URL comes from that table (the author may override with an explicit URL on a `gifUrl:` line). | Avoid filler; at most one or two gifs per episode, only where they fit the case's register. An emotion that is not in the table is a stop-and-report, never silently skipped or swapped. |
+| question-multiple-choice | Header with sender and scores tag; question text; option lines with outcome, \[Characteristic: value\], \[grants badge: ...\]; never a correct-answer flag (deprecated, see below); **Feedback:**, optional **Instructor note:**. | Ask the stem once. Shared static feedback must work after any option. Use the approved method's scores. |
 | question-text | Header with sender; question text, **Feedback instructions:**, **Grading:** with \[Characteristic\] bands. | Unscored does not automatically mean no feedback. Explicit answer-capture-only opening pulses are method-specific exceptions. |
-| ai-chat | Header with sender and \[limit: n exchanges\]; **Prompt for participant:**; knowledge-base fence; **Grading:**; **Feedback instructions:**. Live practice with a named counterpart. | Learner readiness and counterpart self-containment are checked separately. |
+| ai-chat | Header with sender and \[limit: n exchanges\]; **Prompt for participant:**; knowledge-base fence; **Grading:**; **Feedback instructions:**. Live practice with a named counterpart. About one per episode, at the key conversation or decision, not more than needed. | Learner readiness and counterpart self-containment are checked separately. |
 
-This is a selection guide, not an exhaustive runtime catalogue. For ranking, sliders, allocation, uploads or other interactions, check the current chat-type catalogue and exact schema before promising implementation. Do not force an interaction into a different type just because it is absent from this table.
+This is a selection guide, not an exhaustive runtime catalogue. For ranking, uploads or other interactions, check the current chat-type catalogue and exact schema before promising implementation. Do not force an interaction into a different type just because it is absent from this table.
 
 ## Item layout v2
 
@@ -49,7 +49,7 @@ Structure, in this order:
 Every item starts with a bold header line, then optional bracket tags on the same line:
 
 ```text
-**<ID> · <chat type> · <Sender>** [unscored] [scores: <Characteristic> max n] [limit: n exchanges] [gate: badge <Name>] [est. n min] [voice: <label or brief>]
+**<ID> · <chat type> · <Sender>** [unscored] [scores: <Characteristic>, average out of 100] [limit: n exchanges] [gate: badge <Name>] [est. n min] [voice: <label or brief>]
 ```
 
 Sender is mandatory for message, browser, every question type, ai-chat, voice-memo and an image sent by a character. It is omitted for context, context-image and author-note. The sender is a named cast character, never the learner, a narrator, the system or a LiveCase bot. The limit appears both in the header tag and in the LIMITS section of an ai-chat knowledge base. The \[voice: \<label or brief\>\] tag goes on voice-memo items. The sender must have a voice assigned on the platform or the memo stays silent.
@@ -59,10 +59,10 @@ Bodies by type:
 - context: a \> blockquote. The scene 1 opening may carry **Setting:** inside the quote, 50 words or fewer.
 - message: the speech in quotes on the next line; multi-paragraph speech goes in one fenced block.
 - browser: a title: line, a summary: line (one sentence), then a fenced block tagged markdown or html holding the exact content as it will be stored. Use formatted Markdown (headings, bold labels, bullet lists, tables for numbers); use HTML only where Markdown cannot express the layout. A document longer than one idea delivered as flat paragraphs is a defect.
-- question-multiple-choice (also popup, dropdown, checkboxes): the question text, then one line per option: - (a) \<text\> → BEST|REASONABLE|POOR \[\<Characteristic\>: \<value\>\], plus \[grants badge: \<Name\>\] when the option grants one, and (correct) where isCorrect is set. Then **Feedback:** and an optional **Instructor note:**.
+- question-multiple-choice (also popup, dropdown, checkboxes): the question text, then one line per option: - (a) \<text\> → BEST|REASONABLE|POOR \[\<Characteristic\>: \<value\>\], plus \[grants badge: \<Name\>\] when the option grants one. BEST, REASONABLE and POOR are author-facing annotations only: each must map to the option's characteristic value (for example 90, 60, 30, 0 on the default 0 to 100 scale; always the characteristic's own full scale, never 1 to 5 or 0 to 3) and carries no platform meaning of its own. Deprecated: the platform's correct-answer / should-score flag (`isCorrect`, written `(correct)` in older manuscripts) must never be written, in any question type; scoring is by characteristic values on options only. Then **Feedback:** and an optional **Instructor note:**.
 - question-text: the question text, **Feedback instructions:**, then **Grading:** with \[\<Characteristic\>\] bands.
 - ai-chat: **Prompt for participant:** (the visible text); then a four-backtick fenced block tagged knowledge-base with the headings SITUATION, GOAL OF THE CONVERSATION, TONE & VIBE, INFORMATION THE CHARACTER HAS (each fact tagged VOLUNTEERS, REVEALS IF ASKED, RESISTS or NEVER REVEALS), IDEAL CONVERSATION and LIMITS (ending "Limit: N exchanges."); then **Grading:** and **Feedback instructions:** outside the fence.
-- context-image and image: an alt: line, a prompt: line and an asset: line (file name or status).
+- context-image and image: an alt: line (what the learner needs to see, written for someone who cannot see it), a prompt: line (a generation prompt in the case's recorded visual style, never a different style per image), an optional caption: line and an asset: line (file name or status). An image shared by a character has that character as sender. gif: an `emotion:` line (one of the emotions in gif-emotions.md), an alt: line and an optional `gifUrl:` override line; the build takes the URL from the table. video: title, url, transcript.
 - author-note: plain text, flagged as invisible to learners.
 - voice-memo, alert, meeting, video, file: one line each in the server's form: **Voice memo from X:** "..."; ⚠️ ALERT from X (type): ...; **Meeting (hosted by X): Title** followed by - Speaker: "..." lines.
 
@@ -80,7 +80,7 @@ For text questions and AI conversations, write feedback instructions that examin
 
 A fixed message after an AI chat cannot claim that the learner succeeded, agreed, disclosed a fact or chose an option unless runtime state explicitly supports that claim.
 
-Characteristics: a case has at most two, and one is usually enough. Names are short and learner-facing, one or two plain words such as "Leadership", "Understanding", "Judgement" or "Influence". Never put objective codes, LO notes, descriptions or sentences in a characteristic name. Learning objectives are reported through an item-to-objective map in the assessment design and teaching notes, not through one characteristic per objective. Record for each characteristic its name, type (sum or average), scale (averageOutOf for average) and which items feed it.
+Characteristics: a case has at most two, and one is usually enough. Names are short and learner-facing, one or two plain words such as "Leadership", "Understanding", "Judgement" or "Influence". Never put objective codes, LO notes, descriptions or sentences in a characteristic name. Learning objectives are reported through an item-to-objective map in the assessment design and teaching notes, not through one characteristic per objective. Record for each characteristic its name, type (sum or average), scale (averageOutOf for average) and which items feed it. Default: type average with averageOutOf 100 (the most common, and "72/100" gives the learner meaningful context where "3" of an unknown maximum does not); answer values are then written on the full 0 to 100 scale, for example 90 / 60 / 30 / 0 for best / reasonable / weaker / poor, never 1 to 5 or 0 to 3. This is a strong default, not mandatory: a different type or scale is allowed with a one-line reason recorded in the case file.
 
 ## AI-chat contract
 
@@ -105,7 +105,7 @@ New fictional example illustrating layout v2, not content copied from any case: 
 ### SCENE S1: Monday call [est. 4 min]
 
 **EP1-S1-01 · author-note**
-Invisible to learners. LO1: separate confirmed from unconfirmed supply. Characteristic: Judgement, max 3 per scored item.
+Invisible to learners. LO1: separate confirmed from unconfirmed supply. Characteristic: Judgement, average out of 100.
 
 **EP1-S1-02 · context**
 > **Setting:** You are the operations lead at Brightline Rentals, a regional equipment supplier. It is Monday morning, just before the delivery planning call.
@@ -128,23 +128,23 @@ summary: 80 of the 100 requested pumps are confirmed for Friday; 20 await suppli
 Next supplier update: Tuesday at noon.
 ```
 
-**EP1-S1-05 · question-multiple-choice · Maya Chen** [scores: Judgement max 3]
+**EP1-S1-05 · question-multiple-choice · Maya Chen** [scores: Judgement, average out of 100]
 What should we tell the customer today?
 - (a) Promise 100 by Friday. → POOR [Judgement: 0]
-- (b) Promise 80 now and confirm the other 20 after Tuesday's update. → BEST [Judgement: 3] [grants badge: Verified Supply] (correct)
-- (c) Promise nothing until all 100 are confirmed. → REASONABLE [Judgement: 1]
+- (b) Promise 80 now and confirm the other 20 after Tuesday's update. → BEST [Judgement: 90] [grants badge: Verified Supply]
+- (c) Promise nothing until all 100 are confirmed. → REASONABLE [Judgement: 30]
 **Feedback:** A strong answer separates what is confirmed from what is not, and says when the rest will be known.
 **Instructor note:** Option (b) grants the badge that opens Branch A.
 
-**EP1-S1-06 · question-text · Maya Chen** [scores: Judgement max 3]
+**EP1-S1-06 · question-text · Maya Chen** [scores: Judgement, average out of 100]
 In two sentences, what would you write to the customer about Friday?
 **Feedback instructions:** Quote a phrase from the learner's answer. Say whether it separates the 80 confirmed pumps from the 20 pending, and give one concrete improvement. Do not assume which option they chose earlier.
 **Grading:**
-- [Judgement] 3: states 80 confirmed, 20 pending and when the rest will be known.
-- [Judgement] 2: states 80 confirmed and 20 pending, but gives no date.
-- [Judgement] 1: promises or refuses without separating the two numbers.
+- [Judgement] 90: states 80 confirmed, 20 pending and when the rest will be known.
+- [Judgement] 60: states 80 confirmed and 20 pending, but gives no date.
+- [Judgement] 30: promises or refuses without separating the two numbers.
 
-**EP1-S1-07 · ai-chat · Tom Reyes** [limit: 6 exchanges] [scores: Judgement max 3]
+**EP1-S1-07 · ai-chat · Tom Reyes** [limit: 6 exchanges] [scores: Judgement, average out of 100]
 **Prompt for participant:** Tom Reyes is the buyer at Harbor Builders. Tell him what you can deliver on Friday and agree what happens next. You have 6 exchanges.
 ````knowledge-base
 SITUATION
@@ -202,6 +202,7 @@ Some pipeline references disagree on character targets, voice acting tags, meeti
 
 ## Quality check
 
+- Every image item has an alt: line and a prompt: line in the recorded visual style, and a sender when a character shares it; the visual layer (about one to three images per episode) matches the beat plan or the case file records a one-line reason.
 - Every item header has an ID, a chat type and, where required, a named cast character as sender (message, browser, every question type, ai-chat, voice-memo, image sent by a character); none is asked by the learner, a narrator, the system or a LiveCase bot. Every beat has a purposeful type and ordered placement.
 - Every scored option shows its characteristic short name and value on its own line, and every rubric names the characteristic; there are at most two characteristics.
 - Every gate has a matching \[grants badge: ...\] on an earlier item of the route that leads to it, and every BRANCH header names its gate and the granting item. No goto or score-based branching is used.

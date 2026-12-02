@@ -30,7 +30,7 @@ Status is one of: Not started, In progress, Awaiting approval, Done, Stale. Done
 
 [TLDR: three to six bullets, counts and names first]
 
-Case title: [Case title]
+Case title: [Story name | Teaching topic, for example "Before the 9:00 Call | Difficult Conversations"; 1 to 4 words each, at most about 60 characters; a deviation needs a one-line reason here]
 
 Owner and collaborators: [People, names and roles]
 
@@ -78,6 +78,15 @@ This case file governs this case. Reusable skill instructions live separately in
 
 [One-line premise, role, deadline and stakes]
 
+**Decision question (Q2).** [The one contested professional decision, as a single question the learner can answer by the end of episode 1]
+**Clock.** [Deadline or pressure that forces an answer]
+**Two defensible answers.** [What two sensible experts would answer differently]
+**Cold-open plan (Q1).** [Who speaks first (within the first 3 items), where the dilemma is felt (within about 5 items), where onboarding folds in after the hook]
+**What changes per episode (Q3).** [One line per episode: the new information, twist or rising stakes that forces a re-think]
+**Class takeaway sketch (Q6).** [One line per episode: what the professor can run live]
+
+**Open-loop ledger (Q1).** [Table: loop (curiosity question), planted in, paid off in, cliffhanger yes or no]
+
 ### S1. [Scene title saying what happens] · [minutes] minutes
 
 - **Opens with.** [How the scene opens]
@@ -109,7 +118,7 @@ This case file governs this case. Reusable skill instructions live separately in
 
 ### Cast
 
-[Ensemble overview, then one character card per character with identity, wants, knowledge, behaviour, relationships, function and appearance]
+[Ensemble overview, then one character card per character with identity, agenda (wants from the learner, and why giving in is a plausible mistake), wants, knowledge, behaviour, relationships, function and appearance]
 
 ### Numeric model and data
 
@@ -125,6 +134,10 @@ This case file governs this case. Reusable skill instructions live separately in
 
 [Cover image: brief, file in the case folder, platform status]
 
+#### Visual world
+
+[Visual style (one style for all images and avatars), key places, key objects or evidence that can be shown, and an image list: ID, what, where it appears, what it reveals, sender, alt text, file in the case folder `assets/`, status. Deviations from about one to three images per episode: one-line reason.]
+
 ## Detailed beats
 
 **TLDR**
@@ -133,9 +146,19 @@ This case file governs this case. Reusable skill instructions live separately in
 
 [Beat ID, order, speaker, chat type, evidence by role and route, learner action, consequence, branch, and LO and F links]
 
+### Hook, loops and class takeaways
+
+[Cold open: items 1 to 5 of episode 1 with item numbers. Per episode: cliffhanger, loop payoffs and class takeaway (what the professor runs live). Open-loop ledger with item numbers.]
+
+### Concept-to-learner-action map (Q4)
+
+[Table: framework concept, learner action that uses it, item, where it is explained (if at all)]
+
 ### Assessment design
 
 [Task ID, objective, required prior evidence, scored status, metric, scale, aggregation, feedback behaviour and review status]
+
+Characteristics (at most two, short learner-facing names): name, type, scale, items that feed it, and answer values. Default: type average, averageOutOf 100, values on the 0 to 100 scale (for example 90 / 60 / 30 / 0). A different type or scale needs a one-line reason here: [reason or "default"].
 
 Separate performance, engagement, formative feedback and reflection.
 
@@ -155,49 +178,30 @@ Manuscript contract: the manuscript chat types reference in the livecase-manuscr
 
 [TLDR: three to six bullets, counts and names first]
 
-Scale 1 to 5 per criterion, maximum 120 across 24 criteria. Keep one column per revision of this case (Rev 1 (date), Rev 2 (date), ...), never overwrite earlier columns and name no other case. Evidence cells hold the dialogue lint numbers for 16, 18, 19, 21, 23 and 24 and the blind attribution result for 17.
+Scorecard v3, as defined in the Validation skill. Rate each of the six qualities and the visual layer check V 0, 1 or 2, each with quoted evidence. The gate passes only when Q1, Q2, Q3 and Q4 are all 2 and V is at least 1 (V of 0 blocks, V of 1 is a reported finding). Report hygiene and craft signals separately; they are not gates. Keep one column per revision of this case (Rev 1 (date), Rev 2 (date), ...), never overwrite earlier columns and name no other case.
 
-| # | Criterion | Owner stage | Rev 1 (date) | Evidence |
-| :-: | :-: | :-: | :-: | :-: |
-| 1 | Role and constraint | 03 | [Score] | [Evidence] |
-| 2 | Evidence before checks | 05 | [Score] | [Evidence] |
-| 3 | Distinct people | 04, 06 | [Score] | [Evidence] |
-| 4 | Respond to the person | 06 | [Score] | [Evidence] |
-| 5 | Earned support | 05 | [Score] | [Evidence] |
-| 6 | Preparation and expectations | 05 | [Score] | [Evidence] |
-| 7 | Later development | 03 | [Score] | [Evidence] |
-| 8 | Revise after evidence | 03 | [Score] | [Evidence] |
-| 9 | Feedback on behaviour | 06 | [Score] | [Evidence] |
-| 10 | Consequences and continuity | 03, 05 | [Score] | [Evidence] |
-| 11 | Variation and pacing | 06 | [Score] | [Evidence] |
-| 12 | Exhibits and imagery | 06 | [Score] | [Evidence] |
-| 13 | Assessment discriminates | 05 | [Score] | [Evidence] |
-| 14 | Opening hook | 03, 06 | [Score] | [Evidence] |
-| 15 | Educator usability | 07 | [Score] | [Evidence] |
-| 16 | Natural dialogue | 06 | [Score] | [Evidence] |
-| 17 | Distinct voices, blind test | 04, 06 | [Score] | [Evidence] |
-| 18 | Signature texture and fillers | 04, 06 | [Score] | [Evidence] |
-| 19 | Rebuttal and turn-taking | 06 | [Score] | [Evidence] |
-| 20 | Reaction to the learner | 05 | [Score] | [Evidence] |
-| 21 | Message length hygiene | 06 | [Score] | [Evidence] |
-| 22 | Emotional arc per character | 06 | [Score] | [Evidence] |
-| 23 | Learner agency density | 05 | [Score] | [Evidence] |
-| 24 | Length variance and cadence | 06 (co 05) | [Score] | [Evidence] |
-|   | Total (max 120) |   | [Total] |   |
+| Quality | Stage designed in | Rev 1 (date) 0 to 2 | Quoted evidence |
+| :-- | :-: | :-: | :-- |
+| Q1 Hook and open loops | 03, 05, 06 | [Rating] | [Quote] |
+| Q2 One decision with a clock | 03 | [Rating] | [Quote] |
+| Q3 Something changes every episode | 03 | [Rating] | [Quote] |
+| Q4 The framework is a tool, not a lecture | 05, 06 | [Rating] | [Quote] |
+| Q5 Characters who want something from you | 04, 06 | [Rating] | [Quote] |
+| Q6 Something real to carry into class | 05, 06 | [Rating] | [Quote] |
+| V Visual layer | 02, 03, 05, 06 | [Rating] | [Quote the image items per episode] |
+| Hygiene: credibility and continuity | all | [Pass or findings] | [Quote] |
 
-### Dialogue lint results
+### Craft signals (reported, not gated)
 
-[Lint run revision, JSON and Markdown summary: messages per character, words per message (median and max by type), CV, consecutive speaker violations, AI tells per 100 lines with matched phrases, fillers and signature phrases per character, learner input gaps, reaction coverage, and the cadence block (word length histogram, lines per bubble, CV overall and per character, sameness share, longest same-length run per scene, rhythm string)]
+[Consequence of choices and branching, reaction to learner input, distinct voices, pacing and bubble-length variety, opening length beyond the hook rule]
 
-### Blind attribution test
+### Side-by-side against a reference case
 
-[Sampled 20 lines, at least 4 per main character, attribution transcript and hit rate]
+[Reference case used, and for each of the six qualities how this case compares]
 
 ### Confidence procedure status
 
-  - Two fresh reviewers scored independently; any disagreement of 2 or more resolved by a third read: [Result]
-  - Blind attribution test run: [Hit rate]
-  - Dialogue lint run: [Revision and numbers attached]
+  - Two fresh reviewers rated the six qualities independently; any disagreement resolved by a third read: [Result]
   - Three simulated learners (dismissive, thoughtful, gaming) ran every roleplay and the branch: [Outcomes]
   - Educator dry-run from the teaching notes only: [What was missing]
   - Learner-side cold read of the first five items by a reviewer who has not seen the brief (learner role, stakes, first decision): [Result]

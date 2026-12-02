@@ -44,7 +44,7 @@ Save this stage's deliverable in Teaching notes in the case file. A companion fi
 
 Open the section with a TLDR of three to six bullets, written after the section is complete and updated when it changes, giving counts and names before detail: the debrief length and phases, the scoring line (characteristic, total, split by objective), the delivery mode, what is Needs verification. Format the section in Markdown: a heading for each part and for each entity such as a character card or a scene, Markdown tables for registers, bold labels for fields, and paragraphs of at most four lines.
 
-Populated educator teaching notes (a companion file linked from the case file, or the Teaching notes section itself), learner session sheet, source provenance and consistency review, and the owned quality scorecard criteria scores with evidence.
+Populated educator teaching notes (a companion file linked from the case file, or the Teaching notes section itself), learner session sheet, source provenance and consistency review, and the owned quality scorecard rating (Q6) with evidence.
 
 ## Reusable template and method contract
 
@@ -83,7 +83,7 @@ Read [the portable example reference](references/examples.md) for source details
 
 ## Quality check
 
-- The stage design requirements above have evidence-backed Pass, Needs revision or Needs verification results saved against this revision in the case file. Score this stage's owned scorecard criteria, 15 Educator usability, 1 to 5 against the benchmark case as defined in the quality scorecard in the Validation skill, with one line of evidence per criterion citing item or beat ids; record the scores in the case file's Stage decisions. A score of 2 or less on an owned criterion is a major finding and the gate does not pass until it is repaired or the user explicitly accepts it.
+- The stage design requirements above have evidence-backed Pass, Needs revision or Needs verification results saved against this revision in the case file. Rate this stage's co-owned quality, Q6 something real to carry into class, 0, 1 or 2 as defined in the quality scorecard (v3) in the Validation skill, with quoted evidence citing item or beat ids; record the rating in the case file's Stage decisions. A rating of 0 or 1 on Q6 is a major finding and the gate does not pass until it is repaired or the user explicitly accepts it.
 
 - Source-of-truth check: the case file path and reviewed revision are recorded; this stage's output, quality findings and approval status are saved and read back; the Resume checkpoint points to the next stage's current inputs. Unsaved work is explicitly provisional and is not marked complete.
 - The Progress table in Document control shows this stage's true status, and Now, Next step and Next skill are current.
