@@ -1,6 +1,6 @@
 {
   "EXAMPLES.md": "cf30a6ec913602b8392615edf20b5437cb2218b63faa3f51167b1fd7c3a92bc7",
-  "README.md": "df5d2cdde9006cff3505a8fb44481386f573985cb62ed4f63224b4a78ddf647a",
+  "README.md": "ee0e298cf4d6e39daa8203d7a213768080d52dad3d5fe1f6eb14e13ba420309f",
   "skills/livecase-basic-outline/SKILL.md": "5ed2cfc6d9293c2af9f4b7bea2d934f5afe71212d75d9c61265293fb9f6af97b",
   "skills/livecase-basic-outline/references/examples.md": "e1b8ab6df5a19f42db60de27ed402a46c799e42112af292f2aa4b9c82306b667",
   "skills/livecase-basic-outline/references/source-basis.md": "eb37b2dac459819243aa4283380546c47c9712e277393b367106e69cb7909fcd",
@@ -11,8 +11,8 @@
   "skills/livecase-case-review/scripts/README.md": "e7560c7002b04a19ba6e48860fbdb56ecec3be53f1f8c0b90dbb26de6e38eff4",
   "skills/livecase-case-review/scripts/case_export_check.py": "8aa6326110a5e6223de7290ae9ef004fcde07909ab16ce791a81166d1d4b6889",
   "skills/livecase-case-review/scripts/case_export_check_test.py": "8cd96624da5ab439f5c3b05050ef50355e069c90f2191d5c1f0781653d9d2ae0",
-  "skills/livecase-co-authoring/SKILL.md": "c3e07f8104204e24e26b968851f019b0ec9587ebaaba37020e2263024ec998a0",
-  "skills/livecase-co-authoring/assets/case-source-of-truth-template.md": "58172a582d9778cd04fbcaef39a11d5fd9a748e8a3c31725e59c212946b70098",
+  "skills/livecase-co-authoring/SKILL.md": "195a5c6e51205ff7834474065aac41b50c9ddbdce6f9d8f50d062aa329f90bee",
+  "skills/livecase-co-authoring/assets/case-source-of-truth-template.md": "0b441c2b2a8e362deb7e161b8c7a6586c72180cb763738a04fc9e9455666a3f5",
   "skills/livecase-co-authoring/references/examples.md": "dd25c2cafaa9ddfd99e9d8c66faa1cf9f9134332d10f054fee7f7237d0627c69",
   "skills/livecase-co-authoring/references/source-basis.md": "3c58c289583903819d9ae0bb4a3fd87e3fc19a6091e4a565190f0ae3940d8353",
   "skills/livecase-co-authoring/references/working-contract.md": "21962d9968e833816ebcf21e04635eba3c8a11335a14646cbd08a03c569d370b",

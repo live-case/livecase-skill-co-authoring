@@ -32,10 +32,14 @@ livecase-co-authoring/            runs the complete workflow stage by stage with
 ├── livecase-manuscript           writes the full learner-facing manuscript, exhibits, questions and feedback.
 ├── livecase-validate             reviews the case and writes evidence-based findings without changing it. Runs twice: the full manuscript validation (stage 7) and a shorter final validation (stage 9).
 ├── livecase-teaching-notes       fills in educator teaching notes for the validated manuscript.
-├── livecase-platform-build       builds the reviewed case in LiveCase, only after explicit authorization.
-├── livecase-hbi-packaging        standalone: prepares the Harvard submission folder and checks its evidence, after the case is built and published.
-└── livecase-case-review          standalone: grades a finished case, including one written elsewhere, and reports what is strong and what to change, without changing it.
+└── livecase-platform-build       builds the reviewed case in LiveCase, only after explicit authorization.
+
+livecase-hbi-packaging/           standalone: prepares the Harvard submission folder and checks its evidence, after the case is built and published.
+
+livecase-case-review/             standalone: grades a finished case, including one written elsewhere, and reports what is strong and what to change, without changing it.
 ```
+
+By default the co-authoring skill is guided: it explains the process first, goes one stage at a time, asks a few questions at a time and stops after each stage for your review. Say "run it automatically" if you want it to carry on by itself; it then records its assumptions, leaves every stage waiting for your approval and always stops before the platform build.
 
 ### Where a case lives
 
@@ -47,6 +51,55 @@ livecase-co-authoring/            runs the complete workflow stage by stage with
 - An author can ask for a different home or format and the skills will follow.
 
 ### How to install
+
+Pick one way and use only that one. Installing both the plugin and the links makes every skill appear twice.
+
+| You want to | Use | How you get updates |
+| --- | --- | --- |
+| Edit the skills and share your edits with the team | A clone with symlinks (below) | `git pull --ff-only` in the clone |
+| Only use the skills in Claude Code or Codex | The plugin | Automatically, or one command |
+| Use the skills in ChatGPT | Zip upload | By hand, every time |
+
+#### Clone with symlinks (for everyone who edits the skills)
+
+This is the setup for the team that maintains the skills. Your assistant reads the skills straight from your clone of this repository, so there is one copy on your computer and git keeps it in step with everyone else's.
+
+Set it up once:
+
+1. Clone the repository to a place where it can stay: `git clone https://github.com/live-case/livecase-skill-co-authoring.git`
+2. From inside the clone, run the link script with your tool's skills folder, for example `scripts/install-symlinks.sh ~/.claude/skills`.
+3. Start a new session in your assistant. The twelve `livecase-*` skills are now available.
+
+| Tool | Skills folder |
+| --- | --- |
+| Claude Code | `~/.claude/skills` |
+| Codex | `~/.codex/skills` |
+| Tools that read the shared agent folder | `~/.agents/skills` |
+
+What the script does: for each of the twelve skill folders in the clone it puts a symlink in the skills folder. A symlink is a small pointer that makes a folder appear in a second place without copying it. Nothing is copied, so the skills folder always shows exactly what is in your clone.
+
+That is why sharing works with plain git:
+
+- **To get a teammate's changes:** run `git pull --ff-only` in the clone. Every linked skill is updated at once. There is nothing to reinstall and no script to rerun.
+- **To share your own changes:** edit the files in the clone, then commit and push (see How to contribute). Your edits are live on your own computer as soon as you save them, and on a teammate's computer as soon as they pull.
+- **When to rerun the script:** only if a new skill folder is added to the repository, or if you move the clone. It is safe to rerun at any time.
+
+Other things to know:
+
+- If you are unsure which folder your tool reads, check its documentation. The script creates the folder if it is missing.
+- The script never touches a real folder that already has a skill's name. It warns, leaves it alone and exits with an error at the end. Move or delete that folder, then rerun.
+- If you move or delete the clone, the links break. Move the clone, then run the script again.
+- To link a single skill by hand: `ln -s "/path/to/clone/skills/livecase-co-authoring" ~/.claude/skills/livecase-co-authoring`. Link all twelve skills, because the co-authoring skill calls its sibling skills.
+- To uninstall, run `scripts/install-symlinks.sh --remove <skills folder>`. It removes only links that point into this clone.
+- On Windows the script does not run (it is for macOS and Linux). The equivalent is `mklink /D` in an elevated Command Prompt, or running the script inside WSL. This is untested.
+
+##### Reminders about new changes
+
+The co-authoring skill checks at the start of a session, at most once a day, whether the shared repository has new commits. If it does, it tells you what changed and the command to update. It never updates anything by itself, and it repeats the reminder each session until you update. If the check cannot run (for example, no network), it says so once.
+
+This only works for clone installs where the assistant can use a shell. It does not work for zip uploads to ChatGPT, which stay manual, and plugin marketplace installs update through the marketplace instead. To check on demand, run `skills/livecase-co-authoring/scripts/check_update.sh --force` from your clone.
+
+#### Plugin (for people who only use the skills)
 
 **Claude Code.** In Claude Code run:
 
@@ -66,44 +119,29 @@ codex plugin marketplace upgrade
 
 The Codex files (`.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`) point at the same `skills/` folder. Run `codex plugin marketplace upgrade` to pick up new changes. This path has not been tested end to end yet.
 
-**ChatGPT.** ChatGPT has no automatic install from GitHub. Run `scripts/package.sh` in a clone of this repository. It creates `dist/<skill-name>.zip` for each skill and `dist/livecase-authoring-all.zip` with all twelve. Upload the zips in the Skills area of ChatGPT. After every change to the skills you need to run the script again and upload the zips again by hand.
+A plugin install is a copy managed by the tool. Do not edit it; edits there are overwritten by the next update and never reach the team.
 
-**Install from a clone with symlinks.** Prefer this if you want to edit the skills and see your edits live, or if your tool has no plugin marketplace. The skills then run straight from your clone.
+#### Zip upload (ChatGPT)
 
-1. Clone the repository to a permanent location: `git clone https://github.com/live-case/livecase-skill-co-authoring.git`
-2. Run `scripts/install-symlinks.sh <skills folder>` from the clone, for example `scripts/install-symlinks.sh ~/.claude/skills`.
-
-| Tool | Skills folder |
-| --- | --- |
-| Claude Code | `~/.claude/skills` |
-| Codex | `~/.codex/skills` |
-| Tools that read the shared agent folder | `~/.agents/skills` |
-
-If you are unsure which folder your tool reads, check its documentation. The script creates the folder if it is missing, never touches a real folder that already has a skill's name (it warns and exits with an error at the end), and can be rerun at any time.
-
-A symlink is a small pointer that makes a folder appear in a second place without copying it. If you move or delete the clone, the links break; move the clone, then run the script again.
-
-To link a single skill by hand: `ln -s "/path/to/clone/skills/livecase-co-authoring" ~/.claude/skills/livecase-co-authoring`. Link all twelve skills, because the co-authoring skill calls its sibling skills.
-
-On Windows the script does not run (it is for macOS and Linux). The equivalent is `mklink /D` in an elevated Command Prompt, or running the script inside WSL. This is untested.
-
-To update, run `git pull --ff-only` in the clone. That updates every linked skill at once and there is nothing to reinstall. To uninstall, run `scripts/install-symlinks.sh --remove <skills folder>`; it removes only links that point into this clone.
-
-#### Reminders about new changes
-
-The co-authoring skill checks at the start of a session, at most once a day, whether the shared repository has new commits. If it does, it tells you what changed and the command to update. It never updates anything by itself, and it repeats the reminder each session until you update. If the check cannot run (for example, no network), it says so once.
-
-This only works for clone installs where the assistant can use a shell. It does not work for zip uploads to ChatGPT, which stay manual, and plugin marketplace installs update through the marketplace instead. To check on demand, run `skills/livecase-co-authoring/scripts/check_update.sh --force` from your clone.
+ChatGPT has no automatic install from GitHub. Run `scripts/package.sh` in a clone of this repository. It creates `dist/<skill-name>.zip` for each skill and `dist/livecase-authoring-all.zip` with all twelve. Upload the zips in the Skills area of ChatGPT. After every change to the skills you need to run the script again and upload the zips again by hand.
 
 ### How to contribute
 
-1. Edit the files under `skills/`.
-2. Run `scripts/update-checksums.py`, then `scripts/check.sh`. It checks skill headers, the dialogue lint tests, JSON files, local links, that the skills mention no online-document product, and checksums, and fails if anything is wrong.
-3. Commit, then push to a branch and open a pull request, or push to main if you have been told you can.
+Work in your clone (the one the symlinks point to).
+
+1. Run `git pull --ff-only` first, so you start from the team's latest version.
+2. Edit the files under `skills/`. Your own assistant uses the edited version straight away, so you can try the change before sharing it.
+3. Run `scripts/update-checksums.py`, then `scripts/check.sh`. It checks skill headers, the dialogue lint tests, JSON files, local links, that the skills mention no online-document product, and checksums, and fails if anything is wrong.
+4. Commit, then push to a branch and open a pull request, or push to main if you have been told you can. If the push is rejected because a teammate pushed first, run `git pull --rebase`, rerun step 3, and push again.
+
+Once your change is on main, teammates get it with `git pull --ff-only`, and the co-authoring skill reminds them when there is something to pull.
 
 ### How updates reach people
 
-The Claude Code plugin has no version number on purpose, so every commit on main counts as a new version. People with auto-update on get it the next time they start Claude Code. Others run `/plugin marketplace update livecase-skills`. Codex users run `codex plugin marketplace upgrade`. ChatGPT users need the zips re-uploaded by hand.
+- **Clone with symlinks:** `git pull --ff-only` in the clone. The co-authoring skill reminds you when main has new commits.
+- **Claude Code plugin:** the plugin has no version number on purpose, so every commit on main counts as a new version. People with auto-update on get it the next time they start Claude Code. Others run `/plugin marketplace update livecase-skills`.
+- **Codex plugin:** run `codex plugin marketplace upgrade`.
+- **ChatGPT:** the zips need to be re-uploaded by hand.
 
 ---
 

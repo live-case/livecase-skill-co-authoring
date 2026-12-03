@@ -7,6 +7,8 @@
 
 Now: [Current stage and step]
 
+Working mode: [Guided, or Automatic with its scope, the date and the author's words that asked for it]
+
 Next step: [The single next action, and who owns it]
 
 Next skill: [The skill to load after the current gate, and its file]
@@ -53,7 +55,7 @@ This case file governs this case. Reusable skill instructions live separately in
 
 [TLDR: three to six bullets, counts and names first]
 
-[Audience, prior knowledge, learner role, central dilemma, course context, preparation, play and debrief time budgets, delivery, real or fictional, scope, exclusions and assumptions]
+[Audience, prior knowledge, learner role, central dilemma, course context, preparation, play and debrief time budgets, delivery, real or fictional, scope, exclusions and assumptions. In automatic mode, every assumption made on the author's behalf goes here or in the stage's decisions, with its reason, so the author can find and overturn it]
 
 ## Learning objectives
 

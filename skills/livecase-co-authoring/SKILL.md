@@ -13,14 +13,65 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 1. Check for skill updates once at the start of a session. If a shell is available, run `scripts/check_update.sh` from this skill's folder. If the output starts with `UPDATE_CHECK: behind`, tell the author in one or two lines how many changes are waiting, what the newest ones are, and the update command, then continue with the current version unless they ask to update first. If it starts with `UPDATE_CHECK: failed`, say once that the update check could not run and why. Stay silent on `up to date`, `skipped` and `unavailable`. Never pull, reset or edit the skill files yourself during a case, and never let this check block the work.
 
-2. Find or create the case file before anything else. If the author points to an existing case file, or one for this case already exists in the working folder, open it, record its path and current revision, and read the Progress table. Never start a second case file for the same case. If there is none, create it now, without waiting for the brief to be complete: create the case folder (see Case folder below), copy the [case template](assets/case-source-of-truth-template.md) into it as `case.md` with every section present, and fill in what is already known: the case title or working title, today's date, the case file path, the case folder, revision Rev 0, and the Progress table with each step's skill file and step 0 set to In progress. Leave everything else as the template's square-bracket placeholders. Then give the author the link to the file, as a clickable Markdown link to its full path, and tell them they can keep it open beside the chat while it fills in.
+2. Find or create the case file before anything else. If the author points to an existing case file, or one for this case already exists in the working folder, open it, record its path and current revision, and read the Progress table. Never start a second case file for the same case. If there is none, create it now, without waiting for the brief to be complete: create the case folder (see Case folder below), copy the [case template](assets/case-source-of-truth-template.md) into it as `case.md` with every section present, and fill in what is already known: the case title or working title, today's date, the case file path, the case folder, revision Rev 0, the working mode (Guided), and the Progress table with each step's skill file and step 0 set to In progress. Leave everything else as the template's square-bracket placeholders. Then give the author the link to the file, as a clickable Markdown link to its full path, and tell them they can keep it open beside the chat while it fills in.
 
-3. Confirm audience, purpose, duration, delivery constraints, source materials and whether the case is factual or fictional, and write the answers into Brief and constraints as they are agreed. Case title (strong default; a deviation needs a one-line reason in the case file): `<Story name> | <Teaching topic>`, separator " | ". Story name: 1 to 4 words, memorable, usually the fictional company, product or a short hook (for example "Move", "Plymouth Corp", "Before the 9:00 Call"). Teaching topic: 1 to 4 words, the discipline or skill a professor would search the catalogue for (for example "Difficult Conversations", "Crisis Management", "Negotiations"); name a framework only if it is widely known by name (for example "Innovator's Method"). Whole title at most about 60 characters; no subtitle sentences, no learning-objective wording, no "A case about...". Example: "Before the 9:00 Call | Difficult Conversations". Replace placeholders section by section as the work progresses; a section that has not been started keeps its placeholders, and a step is never marked Done while its section still contains one.
-4. Read the Progress table at the top of the case file first (inside Document control, under Progress), then the Resume checkpoint, stage decisions and relevant existing artifacts. Start at the earliest incomplete or materially affected stage. Existing work may satisfy a stage after review; do not restart sound work. If the case file has no Progress table, add one from the case template and fill it from the existing sections and approval records before doing anything else.
-5. Run the numbered stages below, one at a time. Read the active subskill's instructions and necessary inputs. Each subskill can also be requested independently and must check its own prerequisites.
-6. At each stage, deliver the concrete output, perform the proof check and quality control, discuss decisions with the user and record the approved revision.
-7. Update the Progress table in Document control, save the Resume checkpoint and request context compaction between stages, following the transition procedure below. Load the next stage only after the current quality and review gate.
-8. Make the LiveCase MCP build the final stage. Preparation and manuscript approval do not authorize platform creation. Confirm the exact target, source revision and write scope before the first mutation.
+3. Orient the author before asking for anything, following Working mode below. In a new case, the first reply explains the process in plain language (what a LiveCase is being built into, the stages in order, what the author decides at each one, where everything is saved and how to switch to automatic), then asks the first brief questions. It does not draft any stage output. On a resumed case, give the short version: where the case is, what was last approved and what happens next. Record the working mode in Document control.
+
+4. Confirm audience, purpose, duration, delivery constraints, source materials and whether the case is factual or fictional, and write the answers into Brief and constraints as they are agreed. In guided mode, ask these a few at a time and wait for the answers; do not fill them with assumptions and move on. Case title (strong default; a deviation needs a one-line reason in the case file): `<Story name> | <Teaching topic>`, separator " | ". Story name: 1 to 4 words, memorable, usually the fictional company, product or a short hook (for example "Move", "Plymouth Corp", "Before the 9:00 Call"). Teaching topic: 1 to 4 words, the discipline or skill a professor would search the catalogue for (for example "Difficult Conversations", "Crisis Management", "Negotiations"); name a framework only if it is widely known by name (for example "Innovator's Method"). Whole title at most about 60 characters; no subtitle sentences, no learning-objective wording, no "A case about...". Example: "Before the 9:00 Call | Difficult Conversations". Replace placeholders section by section as the work progresses; a section that has not been started keeps its placeholders, and a step is never marked Done while its section still contains one.
+5. Read the Progress table at the top of the case file first (inside Document control, under Progress), then the Resume checkpoint, stage decisions and relevant existing artifacts. Start at the earliest incomplete or materially affected stage. Existing work may satisfy a stage after review; do not restart sound work. If the case file has no Progress table, add one from the case template and fill it from the existing sections and approval records before doing anything else.
+6. Run the numbered stages below, one at a time, in the working mode. In guided mode, that is one stage per turn at most: introduce the stage, ask what it needs, draft, present, then stop and wait for the author. Read the active subskill's instructions and necessary inputs. Each subskill can also be requested independently and must check its own prerequisites.
+7. At each stage, deliver the concrete output, perform the proof check and quality control, discuss decisions with the user and record the approved revision.
+8. Update the Progress table in Document control, save the Resume checkpoint and request context compaction between stages, following the transition procedure below. Load the next stage only after the current quality and review gate.
+9. Make the LiveCase MCP build the final stage. Preparation and manuscript approval do not authorize platform creation. Confirm the exact target, source revision and write scope before the first mutation.
+
+## Working mode
+
+There are two working modes. Guided is the default. Automatic is used only when the author asks for it in their own words.
+
+### Guided mode (default)
+
+The author is taken through the process step by step. They should always know where they are, what is being asked of them and why, and what comes next. Being a little too explicit about the process is better than leaving the author to guess it.
+
+**Opening orientation.** The first reply on a new case explains the process before any work is done. Keep it readable in about a minute, in plain language, with no internal labels (no Q1 to Q6, no gate or scorecard jargon). It covers:
+
+- what the author will have at the end: a playable LiveCase on the platform, with teaching notes;
+- the stages in order, as a numbered list, one line each saying what gets made and what the author decides there (brief, learning objectives, framework, basic outline, world building, detailed beats, manuscript, manuscript validation, teaching notes, final validation, platform build);
+- how each stage works: a few questions, then a draft saved in the case file, then the checks that were run, then the author's review and approval before moving on;
+- where everything lives: the link to the case file;
+- what is needed from the author now, and roughly how much of their input the early stages take compared with the later ones;
+- that they can say "run it automatically" at any point, for the whole case or for some stages, and can switch back.
+
+End the orientation with the first brief questions. Do not draft objectives, an outline or any other stage output in the same reply.
+
+**At the start of each stage.** Say in two to four lines what this stage is, why it matters for the finished case, what it needs from the author and what they will get back. Then ask the questions the stage needs, at most about three per message, each with a suggested answer or a short set of options the author can accept, change or reject. Wait for the answers. A suggestion is labelled as a suggestion and is never written into the case file as a decision until the author accepts it.
+
+**Inside a stage.** Where a stage turns on a real choice (the central dilemma, the framework, the shape of the arc, the cast), show the options and get the author's pick before writing the full artifact around one of them. Do not ask for approval of a plan of work; ask about the choices that change the result.
+
+**At the end of each stage.** Present the result as described in Proof check and user review, say plainly what approval means and what the next stage will be, then stop. Do not begin the next stage in the same turn. Silence, a thank-you or a question from the author is not approval.
+
+**On resuming.** Give the short orientation: where the case is, what was last approved, what is waiting on the author and the next step, with the link to the case file.
+
+An author who has supplied a complete brief or a lot of source material has saved questions, not asked for automatic mode. Skip the questions their material already answers, show how it was read, and still go stage by stage.
+
+### Automatic mode (only on request)
+
+Switch to automatic only when the author says so explicitly, for example "do it automatically", "run the whole thing", "don't stop to ask me" or "autopilot". Do not infer it from a short message, from impatience, from a detailed brief or from the absence of an answer. If the request is unclear about scope, ask once whether it covers the whole case or only some stages.
+
+In automatic mode:
+
+- give the opening orientation in a short paragraph instead of the full version, and say that the run is automatic and where it will stop;
+- make the decisions the author would have been asked for, and record each one in the case file as an assumption with its reason, so the author can find and overturn it;
+- run every stage's proof check and quality control in full; automatic changes who answers the questions, not the quality bar;
+- move to the next stage without waiting when the stage check passes. Set the stage to Awaiting approval with the note "advanced in automatic mode, author review pending". Never set Done and never record an approval the author did not give;
+- stop and ask when a stage check fails and cannot be repaired without an author decision, when a fact is needed that only the author has, or when a choice would be costly to undo;
+- always stop before the platform build. Automatic mode never authorizes a platform write; that needs the explicit authorization described under Execution boundaries;
+- at each stop and at the end, list the assumptions made and the stages waiting for review, with the link to the case file.
+
+The author can return to guided mode at any time; the stages advanced automatically stay Awaiting approval until they review them.
+
+### Recording the mode
+
+Write the working mode in Document control: Guided, or Automatic with its scope, the date and the author's words that asked for it. Read it on resuming. A new session does not carry automatic mode over to a different case.
 
 ## Stage design requirements
 
@@ -278,6 +329,7 @@ Read [the portable example reference](references/examples.md) for source details
 
 - Source-of-truth check: the case file path and reviewed revision are recorded; this stage's output, quality findings and approval status are saved and read back; the Resume checkpoint points to the next stage's current inputs. Unsaved work is explicitly provisional and is not marked complete.
 
+- Working mode check: the mode is recorded in Document control. In guided mode, the author received the opening orientation before any stage output, each stage was introduced and its questions asked before drafting, and no turn ran more than one stage. Automatic mode was used only on the author's explicit request, its assumptions are recorded, no stage it advanced is marked Done without the author's approval, and it stopped before the platform build.
 - The case file was created at the start from the template, with every section present, and the author was given its link.
 - No section belonging to a step marked Done contains a square-bracket placeholder.
 - Each stage has a concrete artifact, evidence-backed proof check and review status tied to its revision.
