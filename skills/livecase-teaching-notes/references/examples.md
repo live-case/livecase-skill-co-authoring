@@ -1,4 +1,4 @@
-# 7. Teaching notes
+# 8. Teaching notes
 
 Primary example: FormFab, Debrief Session and Board Plan, pp. 26-29, complemented by Session Sheet, p. 32.
 What to learn: the debrief uses timed phases, questions, expected reasoning and actual learner transcripts or dashboard evidence. Its opening compares correct analysis with the ability to gain stakeholder commitment. The board plan provides a visible synthesis. The session sheet addresses learners separately from educator guidance.

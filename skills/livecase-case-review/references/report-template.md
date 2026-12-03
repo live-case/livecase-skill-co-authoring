@@ -28,8 +28,8 @@ Rows: Q1 to Q6 and V (0/1/2); learning objectives and mapping; preparation and a
 
 ### Open-loop ledger
 
-| Loop | Planted (order, quote) | Paid off (order, quote) | Status |
-| --- | --- | --- | --- |
+| Loop | Size (scene, episode, case) | Planted (order, quote) | Paid off (order, quote) | Payoff | Cliffhanger | Status |
+| --- | --- | --- | --- | --- | --- | --- |
 
 ### Decision question
 

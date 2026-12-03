@@ -20,9 +20,10 @@ Next skill: [The skill to load after the current gate, and its file]
 | 4 | World building | livecase-world-building, [path to SKILL.md] | Not started |  |  |
 | 5 | Detailed outline and beats | livecase-detailed-beats, [path to SKILL.md] | Not started |  |  |
 | 6 | Manuscript | livecase-manuscript, [path to SKILL.md] | Not started |  |  |
-| 7 | Teaching notes | livecase-teaching-notes, [path to SKILL.md] | Not started |  |  |
-| 8 | Validation | livecase-validate, [path to SKILL.md] | Not started |  |  |
-| 9 | Final platform build | livecase-platform-build, [path to SKILL.md] | Not started |  |  |
+| 7 | Manuscript validation | livecase-validate (first run), [path to SKILL.md] | Not started |  |  |
+| 8 | Teaching notes | livecase-teaching-notes, [path to SKILL.md] | Not started |  |  |
+| 9 | Final validation | livecase-validate (second run), [path to SKILL.md] | Not started |  |  |
+| 10 | Final platform build | livecase-platform-build, [path to SKILL.md] | Not started |  |  |
 
 Status is one of: Not started, In progress, Awaiting approval, Done, Stale. Done only after the quality check passed and the author approved that revision. Skill file gives the skill's name and the path its SKILL.md was loaded from in the current environment; refresh the path if it differs when you resume. Update this table whenever a stage starts, is saved, is approved or becomes stale, and before every compaction, handoff or end of session.
 
@@ -85,7 +86,7 @@ This case file governs this case. Reusable skill instructions live separately in
 **What changes per episode (Q3).** [One line per episode: the new information, twist or rising stakes that forces a re-think]
 **Class takeaway sketch (Q6).** [One line per episode: what the professor can run live]
 
-**Open-loop ledger (Q1).** [Table: loop (curiosity question), planted in, paid off in, cliffhanger yes or no]
+**Open-loop ledger (Q1).** [Table: Loop (concrete question) | Size (episode or case at this stage) | Planted in (episode) | Paid off in (episode) | Payoff (evidence, decision or consequence) | Cliffhanger (yes or no)]
 
 ### S1. [Scene title saying what happens] · [minutes] minutes
 
@@ -148,7 +149,7 @@ This case file governs this case. Reusable skill instructions live separately in
 
 ### Hook, loops and class takeaways
 
-[Cold open: items 1 to 5 of episode 1 with item numbers. Per episode: cliffhanger, loop payoffs and class takeaway (what the professor runs live). Open-loop ledger with item numbers.]
+[Cold open: items 1 to 5 of episode 1 with item numbers. Per episode: cliffhanger, loop payoffs and class takeaway (what the professor runs live). Open-loop ledger with the same columns (Loop | Size: scene, episode or case | Planted in | Paid off in | Payoff | Cliffhanger), using item IDs from the beats stage on.]
 
 ### Concept-to-learner-action map (Q4)
 
@@ -178,7 +179,7 @@ Manuscript contract: the manuscript chat types reference in the livecase-manuscr
 
 [TLDR: three to six bullets, counts and names first]
 
-Scorecard v3, as defined in the Validation skill. Rate each of the six qualities and the visual layer check V 0, 1 or 2, each with quoted evidence. The gate passes only when Q1, Q2, Q3 and Q4 are all 2 and V is at least 1 (V of 0 blocks, V of 1 is a reported finding). Report hygiene and craft signals separately; they are not gates. Keep one column per revision of this case (Rev 1 (date), Rev 2 (date), ...), never overwrite earlier columns and name no other case.
+Scorecard v3, as defined in the Validation skill, produced at stage 7 (Manuscript validation) and confirmed or updated at stage 9 (Final validation). Rate each of the six qualities and the visual layer check V 0, 1 or 2, each with quoted evidence. The gate passes only when Q1, Q2, Q3 and Q4 are all 2 and V is at least 1 (V of 0 blocks, V of 1 is a reported finding). Report hygiene and craft signals separately; they are not gates. Keep one column per revision of this case (Rev 1 (date), Rev 2 (date), ...), never overwrite earlier columns and name no other case.
 
 | Quality | Stage designed in | Rev 1 (date) 0 to 2 | Quoted evidence |
 | :-- | :-: | :-: | :-- |
@@ -209,6 +210,18 @@ Scorecard v3, as defined in the Validation skill. Rate each of the six qualities
 
 Until the pilot is recorded here, the scorecard is an internal estimate.
 
+## Manuscript validation
+
+**TLDR**
+
+[TLDR: three to six bullets, counts and names first]
+
+Stage 7, the full review of the manuscript, run before any teaching notes exist. The scorecard above is produced here.
+
+[Review scope, manuscript revision, findings, severity, evidence, repair, recheck and readiness. Teaching-note checks are not applicable at this pass: the notes do not exist yet. Record the repaired manuscript revision the author approved.]
+
+Distinguish manuscript review, saved-content fidelity, runtime test and learner pilot.
+
 ## Teaching notes
 
 **TLDR**
@@ -218,6 +231,16 @@ Until the pilot is recorded here, the scorecard is an internal estimate.
 [Populated notes, or a link to the companion file in the case folder and its revision]
 
 A companion file is part of this case's governed materials. Do not maintain divergent answers in both places.
+
+## Final validation
+
+**TLDR**
+
+[TLDR: three to six bullets, counts and names first]
+
+Stage 9, the shorter second pass over the whole package, run after the teaching notes.
+
+[Teaching-notes-to-manuscript cross-check (objectives, facts, choices, scores, roles, timing, resources); whether the manuscript changed since the stage 7 approval (if not, the stage 7 scorecard is reused; if so, the re-run checks and the new scorecard column with its delta); whether every stage 7 finding is closed or accepted by the author; and the build-readiness verdict]
 
 ## Evidence and sources
 
@@ -246,16 +269,6 @@ For each stage: [Stage, input revisions, output revision, status, quality findin
 Status: Draft, In review, Approved or Needs revision. Record affected downstream stages after material upstream changes.
 
 Do not infer approval from silence.
-
-## Validation and revisions
-
-**TLDR**
-
-[TLDR: three to six bullets, counts and names first]
-
-[Review scope, revision, findings, severity, evidence, repair, recheck and readiness]
-
-Distinguish manuscript review, saved-content fidelity, runtime test and learner pilot.
 
 ## Final build authorization and results
 

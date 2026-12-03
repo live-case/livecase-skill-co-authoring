@@ -8,7 +8,7 @@
     {
       "name": "livecase-authoring",
       "source": "./",
-      "description": "Co-author a LiveCase end to end: objectives, framework, outline, world, beats, manuscript, teaching notes, validation and platform build."
+      "description": "Co-author a LiveCase end to end: objectives, framework, outline, world, beats, manuscript, manuscript validation, teaching notes, final validation and platform build."
     }
   ]
 }

@@ -13,7 +13,7 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 1. Open the case file and record its path and current revision before drafting. Read this stage's relevant sections and prior decisions. If no case file is identified, ask whether one exists; if not, create it from the case template as described in the working contract and give the user its link. Do not start a second case file for the same case. Read the Progress table in Document control first and set this stage to In progress; if the table is missing, add it as described in the working contract.
 
-2. Read references/working-contract.md. Verify the case file, approved objectives/framework/design/manuscript/teaching notes, current asset register and validation report. Direct invocation does not bypass these prerequisites. Obtain missing approvals or repairs before any platform mutation. A Needs revision or Needs verification verdict involving required content, branches or assets blocks the build until resolved and rechecked.
+2. Read references/working-contract.md. Verify the case file, approved objectives/framework/design/manuscript/teaching notes, current asset register, the manuscript validation report and the final validation report. Direct invocation does not bypass these prerequisites. Obtain missing approvals or repairs before any platform mutation. A Needs revision or Needs verification verdict involving required content, branches or assets blocks the build until resolved and rechecked.
 
 3. Prepare a concrete build plan: exact manuscript revision, case title/type, target case ID or new-case intent, sections, entities, chats, assets, the cover image and each character's avatar with its source file in the case folder or the brief it will be generated from, scoring and teaching notes to write. Present material unresolved items. Require explicit authorization of this build scope; do not ask again if that exact scope is already authorized.
 
@@ -64,7 +64,7 @@ Do not repair a missing exhibit, rewrite a question, change scoring or redesign 
 
 ## Inputs
 
-The case file, current stage approvals, completed manuscript and teaching notes, validation evidence, explicit build authorization, and LiveCase MCP access.
+The case file, current stage approvals, completed manuscript and teaching notes, manuscript validation and final validation evidence, explicit build authorization, and LiveCase MCP access.
 
 ## Output
 

@@ -5,7 +5,7 @@ description: Guide a LiveCase through sequential design stages, evidence-backed 
 
 # LiveCase co-authoring
 
-Goal: Co-author a coherent, teachable LiveCase with the user, progressing from learning intent to a validated manuscript and educator materials, then to an explicitly authorized platform build while preserving decisions and quality across stages. Maintain this work in the case file, the case's source of truth.
+Goal: Co-author a coherent, teachable LiveCase with the user, progressing from learning intent to a validated manuscript and educator materials, a final validation, then to an explicitly authorized platform build while preserving decisions and quality across stages. Maintain this work in the case file, the case's source of truth.
 
 Source of truth: the case file, a Markdown file named `case.md` in the folder of the specific LiveCase being created. It holds or links the current case artifacts, decisions, reviews and approvals. The reusable skills describe the process; they are not the case's source of truth. Use the same case file across all stages and standalone runs.
 
@@ -25,13 +25,13 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 ## Stage design requirements
 
 Before stage 1, complete the Brief and constraints in the case file: audience, prior knowledge, learner role, central dilemma, factual/fictional scope, delivery mode and separate play, preparation and debrief time budgets. Record assumptions and open decisions.
-Run this sequence: brief; objectives; framework; basic outline; world building; detailed beats and assessment design; typed manuscript; completed teaching notes; validation; authorized platform build. The brief belongs to this orchestration skill, not a new mandatory standalone skill. Start the debrief plan alongside the outline and complete it against the reviewed manuscript.
+Run this sequence: brief; objectives; framework; basic outline; world building; detailed beats and assessment design; typed manuscript; manuscript validation; completed teaching notes; final validation; authorized platform build. The brief belongs to this orchestration skill, not a new mandatory standalone skill. Start the debrief plan alongside the outline and complete it against the validated manuscript.
 Stage 6 must deliver an ordered Markdown manuscript with explicit chat types, exact visible content, sender, item IDs, private AI knowledge bases, feedback and branch conditions. Read the [manuscript contract](../livecase-manuscript/references/manuscript-chat-types.md).
 At each gate, require evidence IDs, findings and an approved revision, not a general statement that the work looks good. Distinguish document consistency, learner-route walkthrough, saved-platform fidelity and runtime/pilot checks. Keep unavailable checks marked Needs verification.
 
 Quality model: the six qualities. Every stage check is a few questions answered by quoting the stage's artifact, not a numeric quota (the only numbers are the hook positions in Q1). A "no" or an unquotable answer blocks the gate until repaired or explicitly accepted by the user. Each quality is designed at the stage where it is created:
 
-- Q1 Hook and open loops: the case opens in the middle of the action: first character speaks within the first 3 items, the dilemma is felt within about 5 items, onboarding and orientation come after the hook, never before. Each episode plants at least one curiosity question and ends on an unresolved one (cliffhanger). Every loop opened is paid off later; an open-loop ledger tracks plant and payoff. Designed in stage 3 (cold-open plan, ledger start), stage 5 (cold open, cliffhangers, payoffs) and kept in stage 6.
+- Q1 Hook and open loops: the case opens in the middle of the action: first character speaks within the first 3 items, the dilemma is felt within about 5 items, onboarding and orientation come after the hook, never before. Each episode plants at least one curiosity question and ends on an unresolved one (cliffhanger). Loops are also made between beats: each beat links to the previous one by "but" or "therefore", never "and then", loops come in three sizes (scene, episode, case), and episodes after the first open by picking up the previous cliffhanger. Every loop opened is paid off with a payoff worth the wait; an open-loop ledger (loop, size, planted in, paid off in, payoff, cliffhanger) tracks it. Designed in stage 3 (cold-open plan, ledger start), stage 5 (cold open, cliffhangers, payoffs) and kept in stage 6.
 - Q2 One decision with a clock: the case is about a single contested professional decision, statable as one question by the end of episode 1, with a deadline or pressure. Two sensible experts would answer it differently. Stage 3.
 - Q3 Something changes every episode: new information, a twist or rising stakes forces the learner to re-think. An episode where nothing changes the decision is a lecture. Stage 3, carried by 5 and 6.
 - Q4 The framework is a tool, not a lecture: every key framework concept appears as something the learner uses to act or decide (a number to set, a lever to pull, a trap to spot), ideally before or instead of being explained. Stage 5 (concept-to-learner-action map), kept in stage 6.
@@ -40,11 +40,11 @@ Quality model: the six qualities. Every stage check is a few questions answered 
 
 Alongside the six qualities, a rated visual layer check, V (0, 1 or 2; about one to three images per episode, an establishing image after the first character lines, evidence shown not told, one consistent style, alt text on every image; designed in stages 2, 3 and 5 and kept in 6; a 0 blocks Ready, a 1 is a reported finding, a deviation from the per-episode rule of thumb needs a recorded reason but a case with zero images still blocks), and a hygiene check (not a quality): credibility and continuity, meaning no contradictions, no author notes left in learner text, consistent names and business detail that holds up. Craft signals are reported and never gated: consequence of choices and branching, reaction to learner input, distinct voices, pacing and bubble-length variety, and opening length beyond the hook rule.
 
-Final review (stage 8, Validation) uses the Validation skill's scorecard v3: the six qualities rated 0, 1 or 2 with quoted evidence, hygiene, craft signals, and a side-by-side comparison against a reference case. The gate passes only when Q1, Q2, Q3 and Q4 are all rated 2 and V is at least 1; Q5, Q6 and V are rated and reported (a V of 1 is a finding, a V of 0 blocks). The scorecard lives in the case file's Quality scorecard section, after the Manuscript, with one column per revision of this case (Rev 1, Rev 2, ...) and never another case's name, and the build writes it into the case as the final author note. A stage gate does not pass while its stage check has an unaddressed "no", unless the user accepts it explicitly.
+Validation runs twice, with the same skill. The full review is the manuscript validation at stage 7, right after the manuscript is written and before any teaching notes exist; a shorter final validation at stage 9 confirms the whole package after the teaching notes. The scorecard is produced at stage 7, Manuscript validation, and confirmed or updated at stage 9, Final validation. It uses the Validation skill's scorecard v3: the six qualities rated 0, 1 or 2 with quoted evidence, hygiene, craft signals, and a side-by-side comparison against a reference case. The gate passes only when Q1, Q2, Q3 and Q4 are all rated 2 and V is at least 1; Q5, Q6 and V are rated and reported (a V of 1 is a finding, a V of 0 blocks). The scorecard lives in the case file's Quality scorecard section, after the Manuscript, with one column per revision of this case (Rev 1, Rev 2, ...) and never another case's name, and the build writes it into the case as the final author note. A stage gate does not pass while its stage check has an unaddressed "no", unless the user accepts it explicitly.
 
 ### Case file readability rules
 
-**TLDR in every section.** Every top-level section of the case file opens with a TLDR: three to six short bullets a human can read in thirty seconds, giving counts and names before any detail. World lists the cast (name and role, one line each), the organisations, the period, and the counts of evidence atoms and assets. Detailed beats lists the scenes with one line each, the item count, the badges, the roleplays and the total points. Learning objectives lists the objectives one line each. Framework lists its elements one line each. Basic outline lists scenes and tentpoles. Manuscript lists the scenes with item counts and a one-line hook each. Quality scorecard gives the six quality ratings, whether the gate passed and the confidence checks passed. Teaching notes gives debrief length, phases and the scoring line. Validation gives verdict and counts. Final build gives the case id and counts. The TLDR is written last, after the section is complete, and updated whenever the section changes.
+**TLDR in every section.** Every top-level section of the case file opens with a TLDR: three to six short bullets a human can read in thirty seconds, giving counts and names before any detail. World lists the cast (name and role, one line each), the organisations, the period, and the counts of evidence atoms and assets. Detailed beats lists the scenes with one line each, the item count, the badges, the roleplays and the total points. Learning objectives lists the objectives one line each. Framework lists its elements one line each. Basic outline lists scenes and tentpoles. Manuscript lists the scenes with item counts and a one-line hook each. Quality scorecard gives the six quality ratings, whether the gate passed and the confidence checks passed. Teaching notes gives debrief length, phases and the scoring line. Manuscript validation and Final validation each give verdict and counts. Final build gives the case id and counts. The TLDR is written last, after the section is complete, and updated whenever the section changes.
 
 **Formatting.** The case file is Markdown. Use one heading level for each top-level section, the next level for its parts and the next for an entity such as a character card or a scene; Markdown tables for every register (cast overview, organisations, evidence ledger, asset register, badges, item-to-objective map, scorecard, findings); bold labels followed by short text for card fields; paragraphs of at most four lines. Do not fake structure with bold lines or manual numbering where a heading, list or table belongs. Fenced blocks in the Manuscript (knowledge bases, documents) are kept verbatim because the platform build reads them as written.
 
@@ -80,7 +80,7 @@ It has three lines and one table:
 - **Now:** the stage in progress and the step inside it (for example "Stage 5, Detailed outline and beats: beat sheet for scenes 3 and 4").
 - **Next step:** the single next action, and who owns it (agent or author).
 - **Next skill:** the skill to load once the current gate passes, by name and file (for example `livecase-manuscript` and its SKILL.md path). After the final build, write "None, case built".
-- A table with one row per step, 0 to 9, in order. Step 0 is the brief and case setup, owned by this skill. The columns are the step number and name, the skill file (the skill name plus the path its SKILL.md was loaded from here), the status, the approved revision and date, and a short note (open findings, what is waiting on the author). Refresh a path if it differs when you resume.
+- A table with one row per step, 0 to 10, in order. Step 0 is the brief and case setup, owned by this skill. The columns are the step number and name, the skill file (the skill name plus the path its SKILL.md was loaded from here), the status, the approved revision and date, and a short note (open findings, what is waiting on the author). Refresh a path if it differs when you resume.
 
 Status is exactly one of: Not started, In progress, Awaiting approval, Done, Stale. Done means the quality check passed and the author approved that revision; it is never set on a draft, an unsaved result or an assumed approval. Stale marks a stage that was Done but is affected by a later material change and needs review again.
 
@@ -174,33 +174,45 @@ Required output: Full dialogue, questions, answer options, feedback, exhibits, r
 
 Proof check and quality control: Read every route as a learner. Prove answerability from prior visible evidence, recalculate numbers, inspect feedback and scoring, and check voice and pacing. Resolve essential missing assets before calling it build-ready. Stage check by quoted evidence that the planned Q1, Q4, Q5 and Q6 elements survived the writing. Report craft signals; they are not gates.
 
-Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 7, Teaching notes.
+Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 7, Manuscript validation.
 
-### 7. Teaching notes
+### 7. Manuscript validation
+
+Skill: [Validation](../livecase-validate/SKILL.md), first run (the full review).
+
+Purpose: Review the whole manuscript in depth as soon as it is written, and repair it, before any educator material is built on it. This is the most important review in the process.
+
+Required output: An evidence-based review of the manuscript, objective-to-interaction map, answerability table and prioritized repair record, with the scorecard v3 and its delta against the previous revision.
+
+Proof check and quality control: Review all routes and essential assets. Record findings with beat IDs and learner impact. Produce the scorecard v3 (six qualities and the visual layer check V rated 0 to 2 with quoted evidence, hygiene, craft signals, side-by-side against a reference case) and its delta against the previous revision. The scorecard gate lives here: it passes only when Q1, Q2, Q3 and Q4 are all rated 2 and V is at least 1 (Q5, Q6 and V are rated and reported; a V of 1 is a finding, a V of 0 blocks). Make the repairs in the manuscript, re-run the affected checks and have the author approve the repaired revision. Needs revision or material Needs verification blocks teaching notes (stage 8), not just the build. Teaching-note checks are marked not applicable at this pass, with the reason that the notes do not exist yet.
+
+Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 8, Teaching notes.
+
+### 8. Teaching notes
 
 Skill: [Teaching notes](../livecase-teaching-notes/SKILL.md).
 
 Purpose: Give educators a reliable way to prepare, facilitate and debrief this specific case.
 
-Required output: Populated teaching notes, delivery guidance and a spoiler-free learner session sheet, linked to the manuscript revision.
+Required output: Populated teaching notes, delivery guidance and a spoiler-free learner session sheet, built from the validated manuscript revision and linked to it.
 
 Proof check and quality control: Cross-check objectives, facts, choices, scores, roles, timing and resources against the manuscript. Verify that debrief guidance uses case evidence, explains trade-offs and supports transfer. Report teaching-note usability as a craft signal; the educator can run the Q6 class takeaways from the notes alone.
 
-Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 8, Validation.
+Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 9, Final validation.
 
-### 8. Validation
+### 9. Final validation
 
-Skill: [Validation](../livecase-validate/SKILL.md).
+Skill: [Validation](../livecase-validate/SKILL.md), second run (the shorter final pass).
 
-Purpose: Review the whole case and its educator materials before platform creation.
+Purpose: Confirm the whole package (validated manuscript plus teaching notes) is consistent and ready before platform creation.
 
-Required output: An evidence-based review, objective-to-interaction map, answerability table and prioritized repair record.
+Required output: A short final review: the teaching-notes-to-manuscript cross-check (objectives, facts, choices, scores, roles, timing, resources), a statement of whether the manuscript changed since the stage 7 approval, and the build-readiness verdict.
 
-Proof check and quality control: Review all routes and essential assets. Record findings with beat IDs and learner impact. Needs revision or material Needs verification blocks the build; recheck repairs and affected dependencies. Produce the scorecard v3 (six qualities and the visual layer check V rated 0 to 2 with quoted evidence, hygiene, craft signals, side-by-side against a reference case) and its delta against the previous revision, and run the confidence procedure before any external share.
+Proof check and quality control: If the manuscript did not change since stage 7, do not redo the full review; reuse the stage 7 scorecard and record that. If it changed (for example writing the teaching notes exposed a problem), re-run the affected checks and scorecard rows, add a new scorecard column for the new revision with its delta, and mark stage 7 Stale as needed. Confirm every stage 7 finding is closed or explicitly accepted by the author. Run the confidence procedure before any external share. Needs revision or material Needs verification blocks the build.
 
-Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 9, Final platform build.
+Transition: After this gate passes and the revision is approved, save the Resume checkpoint and request compaction before stage 10, Final platform build.
 
-### 9. Final platform build
+### 10. Final platform build
 
 Skill: [Final platform build](../livecase-platform-build/SKILL.md).
 
@@ -234,7 +246,7 @@ Use this transition when handing off to a next stage, including after a standalo
 
 ## Case file and resuming work
 
-Use [Case file template](assets/case-source-of-truth-template.md). Keep objectives, framework, outline, world, beats, manuscript, quality scorecard, teaching notes, evidence, assets, reviews and build records in or linked from this case file. Use Appendices for research, interview notes, extended calculations, alternate drafts and supporting material. Label appendices by purpose, source, date and status; an appendix is not automatically an approved decision or learner-visible evidence. Document control carries the revision label (Rev 1, Rev 2, ... with a date); raise it whenever an approved section changes materially.
+Use [Case file template](assets/case-source-of-truth-template.md). Keep objectives, framework, outline, world, beats, manuscript, quality scorecard, manuscript validation, teaching notes, final validation, evidence, assets, reviews and build records in or linked from this case file. Use Appendices for research, interview notes, extended calculations, alternate drafts and supporting material. Label appendices by purpose, source, date and status; an appendix is not automatically an approved decision or learner-visible evidence. Document control carries the revision label (Rev 1, Rev 2, ... with a date); raise it whenever an approved section changes materially.
 
 Keep the reusable skill library separate from case content. Make scoped edits and preserve collaborators' work. If the case file cannot be written, label the output as provisional and saving pending. Never claim a save or approval that did not occur.
 
@@ -242,9 +254,9 @@ Preserve stable IDs across stages. Evidence available only in private notes, app
 
 ## Execution boundaries
 
-Read the linked subskill directly when named-skill invocation is unavailable. The co-authoring workflow needs its sibling skills; each standalone skill contains its own required references. Missing instructions are a dependency to resolve, not a completed handoff. This is a sequential workflow, not an instruction to spawn agents. To review a case that already exists, such as one written without this suite or one that has no case file, use [Case review](../livecase-case-review/SKILL.md) instead of the validation stage; it is standalone and read-only.
+Read the linked subskill directly when named-skill invocation is unavailable. The co-authoring workflow needs its sibling skills; each standalone skill contains its own required references. Missing instructions are a dependency to resolve, not a completed handoff. This is a sequential workflow, not an instruction to spawn agents. To review a case that already exists, such as one written without this suite or one that has no case file, use [Case review](../livecase-case-review/SKILL.md) instead of the validation stages; it is standalone and read-only.
 
-At the final build gate, require the current approved manuscript and teaching notes, a complete validation review and resolved material dependencies. Present the exact target/new-case plan and revision for authorization. Inspect current LiveCase schemas, use returned IDs and preserve unrelated content. Review all saved pages after writing. A successful write is not proof of quality or learning effectiveness.
+At the final build gate, require the current approved manuscript with its manuscript validation, the teaching notes and a complete final validation, and resolved material dependencies. Present the exact target/new-case plan and revision for authorization. Inspect current LiveCase schemas, use returned IDs and preserve unrelated content. Review all saved pages after writing. A successful write is not proof of quality or learning effectiveness.
 
 ## Source-of-truth handoff
 
@@ -275,5 +287,6 @@ Read [the portable example reference](references/examples.md) for source details
 - The Progress table in Document control is current: every step has one status, Done appears only on approved revisions, and Now, Next step and Next skill match the Resume checkpoint.
 - The next stage can resume from linked current artifacts without loading the full conversation or source library.
 - Appendices remain supporting material unless their content is explicitly incorporated into approved artifacts.
+- Validation ran twice: the full manuscript validation (stage 7) before the teaching notes, and the final validation (stage 9) after them, with the scorecard produced at stage 7 and confirmed or updated at stage 9.
 - No platform mutation occurs before the final validation and authorization gate; saved-case findings state the scope actually reviewed.
 

@@ -16,7 +16,7 @@ The assistant clones this repository, links the twelve skills into your skills f
 
 ### What this is
 
-A set of twelve skills that guide an AI assistant through designing, and reviewing, a LiveCase with you: from learning objectives, through story and manuscript, to teaching notes, validation and an authorized build on the LiveCase platform. One skill runs the whole workflow, nine cover the authoring stages, one standalone skill prepares a Harvard Business Impact submission, and one standalone skill grades and gives feedback on a finished case, including one written without these skills. You can use the whole suite or any one stage on its own.
+A set of twelve skills that guide an AI assistant through designing, and reviewing, a LiveCase with you: from learning objectives, through story and manuscript, a full manuscript validation, teaching notes, a final validation and an authorized build on the LiveCase platform. One skill runs the whole workflow, nine cover the authoring stages, one standalone skill prepares a Harvard Business Impact submission, and one standalone skill grades and gives feedback on a finished case, including one written without these skills. You can use the whole suite or any one stage on its own.
 
 ### The twelve skills
 
@@ -30,8 +30,8 @@ livecase-co-authoring/            runs the complete workflow stage by stage with
 ├── livecase-world-building       builds the setting, characters, evidence and asset plan.
 ├── livecase-detailed-beats       turns the outline into an ordered beat plan with learner actions, evidence and branches.
 ├── livecase-manuscript           writes the full learner-facing manuscript, exhibits, questions and feedback.
-├── livecase-teaching-notes       fills in educator teaching notes for the reviewed manuscript.
-├── livecase-validate             reviews the case and writes evidence-based findings without changing it.
+├── livecase-validate             reviews the case and writes evidence-based findings without changing it. Runs twice: the full manuscript validation (stage 7) and a shorter final validation (stage 9).
+├── livecase-teaching-notes       fills in educator teaching notes for the validated manuscript.
 ├── livecase-platform-build       builds the reviewed case in LiveCase, only after explicit authorization.
 ├── livecase-hbi-packaging        standalone: prepares the Harvard submission folder and checks its evidence, after the case is built and published.
 └── livecase-case-review          standalone: grades a finished case, including one written elsewhere, and reports what is strong and what to change, without changing it.
@@ -173,27 +173,37 @@ Quality gate: Read every route as a learner. Prove answerability from prior visi
 
 After review and approval: save a Resume checkpoint and request context compaction before the next stage.
 
-### 7. Teaching notes
+### 7. Manuscript validation
+
+[Validation](skills/livecase-validate/SKILL.md), first run
+
+Review the whole manuscript in depth as soon as it is written, and repair it, before any educator material is built on it. This is the most important review in the process.
+
+Quality gate: Review all routes and essential assets. Record findings with beat IDs and learner impact. The scorecard passes only when Q1 to Q4 are all rated 2 and V is at least 1. Needs revision or material Needs verification blocks the teaching notes; recheck repairs and affected dependencies. Teaching-note checks are not applicable at this pass.
+
+After review and approval: save a Resume checkpoint and request context compaction before the next stage.
+
+### 8. Teaching notes
 
 [Teaching notes](skills/livecase-teaching-notes/SKILL.md)
 
-Give educators a reliable way to prepare, facilitate and debrief this specific case.
+Give educators a reliable way to prepare, facilitate and debrief this specific case, built from the validated manuscript revision.
 
 Quality gate: Cross-check objectives, facts, choices, scores, roles, timing and resources against the manuscript. Verify that debrief guidance uses case evidence, explains trade-offs and supports transfer.
 
 After review and approval: save a Resume checkpoint and request context compaction before the next stage.
 
-### 8. Validation
+### 9. Final validation
 
-[Validation](skills/livecase-validate/SKILL.md)
+[Validation](skills/livecase-validate/SKILL.md), second run
 
-Review the whole case and its educator materials before platform creation.
+Confirm the whole package (validated manuscript plus teaching notes) is consistent and ready before platform creation.
 
-Quality gate: Review all routes and essential assets. Record findings with beat IDs and learner impact. Needs revision or material Needs verification blocks the build; recheck repairs and affected dependencies.
+Quality gate: Cross-check the teaching notes against the manuscript and say whether the manuscript changed since the stage 7 approval. If it did not, reuse the stage 7 scorecard; if it did, re-run the affected checks and scorecard rows. Confirm every stage 7 finding is closed or accepted, and run the confidence procedure before any external share. Needs revision or material Needs verification blocks the build.
 
 After review and approval: save a Resume checkpoint and request context compaction before the next stage.
 
-### 9. Final platform build
+### 10. Final platform build
 
 [Final platform build](skills/livecase-platform-build/SKILL.md)
 
@@ -214,7 +224,7 @@ The teaching-note template provides sections for preparation, facilitation, evid
 Copy the templates for each new case. The case file links to the case-specific teaching notes if those are kept as a companion file in the case folder.
 ## Review and build gates
 Draft each stage, run its quality check, save the actual artifact and discuss the decisions before recording approval. Reuse applicable approvals. Mark affected downstream reviews stale after material changes.
-The final platform build requires reviewed manuscript and teaching notes, complete validation, resolved material dependencies and explicit authorization of the target and revision. Directly calling the build subskill does not skip those prerequisites.
+The final platform build requires the approved manuscript with its manuscript validation, the teaching notes, a complete final validation, resolved material dependencies and explicit authorization of the target and revision. Directly calling the build subskill does not skip those prerequisites.
 Platform creation is the last step. Publication, distribution, invitations and unrelated changes are separate actions.
 ## Source basis
 The draft draws on the existing Writing Guide, Authoring Framework and Authoring Playbook sections for learning ambition, theory and practice, tentpoles, characters, detailed outlines, debrief and peer review. The source list is in [SOURCES.md](SOURCES.md).

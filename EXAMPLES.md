@@ -61,21 +61,25 @@ Additional format reference: the authoring guide 05-manuscript.md, especially St
 What to learn: separate setting, speaker turns, decisions, feedback and transitions; define an AI character's knowledge and disclosure conditions. The guide contains illustrative snippets, not a verified finished case. Its message-length advice is internally inconsistent, and its score bands are not universal. Follow the selected method and current approved case contract instead.
 Adaptation: write the actual learner-visible prompt, alternatives and feedback from the approved beats, then attach the evidence and reasoning supporting each response. Save the complete script in Manuscript in the case file. Proof check: review exact wording and all paths, not a summary. No complete published manuscript was established from the teaching notes reviewed.
 
-## 7. Teaching notes
-
-Primary examples: FormFab, Debrief Session and Board Plan, pp. 26-29, and Session Sheet, p. 32 (timed plans, Discussion question and Expected answer pairs, dashboard views, board plan); Move, Detailed Scenario Outline and Debrief Session (episode by episode reference, themes, reflective questions, final takeaways); Alpha, Game Scores (point scores versus characteristic scores).
-What to learn: the real notes refer to episodes by number and title, characters by name and role, and assets by what they are; they never print internal ids or codes. The debrief uses timed phases, questions, expected reasoning and dashboard evidence; the session sheet addresses learners separately from educator guidance.
-Adaptation: populate the teaching-note template from the reviewed manuscript in the case file. For each debrief segment, specify minutes, the learner decision being revisited, what to display, a question, a plausible expected answer and a follow-up that examines trade-offs. Run the published-form check on the finished notes. Link the completed teaching notes back to the case file.
-Proof check: another educator should be able to facilitate using the notes and linked resources. Verify actual scores, timing and delivery for the new case. Use the section-by-section template map in the example library for the remaining sections.
-
-## 8. Validation and proof checks
+## 7. Manuscript validation and proof checks
 
 Worked finding from the research: FormFab, Tasks, p. 15; Game Scores, p. 24; and Appendix B, p. 36. The task and scoring tables label stakeholder sequencing and the strategic decision as unscored, while other passages describe highest scores or partial credit for those choices.
 Why useful: a document can be a strong teaching example and still contain an unresolved implementation claim. This is a concrete cross-section consistency check, not evidence of a runtime defect.
 Example review entry, newly written: finding QC-01; scope: published teaching-note wording; evidence: pp. 15, 24, 36; issue: numeric scoring versus explanatory ranking is ambiguous; impact: educators may misinterpret performance; proposed repair: compare the exact deployed tasks with the approved manuscript, then align all descriptions; status: unresolved, platform not inspected. Treat as major if it affects the new case's assessment claims.
 Save comparable findings with severity, evidence, owner, repair and retest status in the case file's Review log. Proof check: do not mark a finding resolved until the relevant artifact has been reread; distinguish document review, runtime checks and learning-effectiveness evidence.
 
-## 9. Final LiveCase platform build
+## 8. Teaching notes
+
+Primary examples: FormFab, Debrief Session and Board Plan, pp. 26-29, and Session Sheet, p. 32 (timed plans, Discussion question and Expected answer pairs, dashboard views, board plan); Move, Detailed Scenario Outline and Debrief Session (episode by episode reference, themes, reflective questions, final takeaways); Alpha, Game Scores (point scores versus characteristic scores).
+What to learn: the real notes refer to episodes by number and title, characters by name and role, and assets by what they are; they never print internal ids or codes. The debrief uses timed phases, questions, expected reasoning and dashboard evidence; the session sheet addresses learners separately from educator guidance.
+Adaptation: populate the teaching-note template from the reviewed manuscript in the case file. For each debrief segment, specify minutes, the learner decision being revisited, what to display, a question, a plausible expected answer and a follow-up that examines trade-offs. Run the published-form check on the finished notes. Link the completed teaching notes back to the case file.
+Proof check: another educator should be able to facilitate using the notes and linked resources. Verify actual scores, timing and delivery for the new case. Use the section-by-section template map in the example library for the remaining sections.
+
+## 9. Final validation
+
+Use the stage 7 worked finding as the pattern. Proof check: the teaching-note cross-check re-reads the scoring and facts in the notes against the validated manuscript revision, and the stage 7 scorecard is reused only if the manuscript is unchanged since its approval.
+
+## 10. Final LiveCase platform build
 
 Reference for a build verification checklist: FormFab, Tasks, p. 15, and Appendix A: Detailed Scenario Outline, pp. 34-35.
 What to learn: the task inventory differentiates multiple-choice questions, open AI conversations, ranking, written responses and feedback, while the walkthrough explains their order. These are useful categories for checking fidelity after conversion.
@@ -97,7 +101,7 @@ Delivery recommendations and logistics: AI Ultimatum, PDF pp. 25-30, separates t
 Learner session sheet: FormFab p. 32 separates learning context, synopsis, role, tasks, preparation and platform access. Screen the new sheet for solution leaks and confirm its assessment claims.
 Sources and provenance: preserve the chosen source title, direct link or path, PDF page locator, edition/status and adaptation purpose. Published notes are references; the case file controls the new case.
 Appendices: FormFab pp. 34-39 separates a scenario walkthrough, reasoning behind better answers, a debrief slide outline and instructor FAQ. Use the case file's Appendices for such supporting material, with audience and approval status. Avoid copying answers into learner-facing appendices.
-Quality check: use the cross-section scoring inconsistency in example 8 as an exercise. Check the new case's notes against the actual reviewed manuscript and resources.
+Quality check: use the cross-section scoring inconsistency in example 7 as an exercise. Check the new case's notes against the actual reviewed manuscript and resources.
 Source PDFs for this map: FormFab final publishing PDF; AI Ultimatum final publishing PDF.
 
 ## Quality check

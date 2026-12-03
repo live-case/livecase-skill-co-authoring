@@ -29,7 +29,9 @@ Source of truth: the case file, a Markdown file named `case.md` in the folder of
 
 9. Run the published-form check: `python3 -I skills/livecase-teaching-notes/scripts/tn_lint.py teaching-notes.md`. Any hit is a blocker. Fix the text; do not suppress. The only allowed exception is `--allow WORD` for a word that is ordinary vocabulary of this case (for example the stages of a negotiation), recorded with its reason in the case file.
 
-10. Run the quality check and obtain review. If the manuscript later changes, identify and refresh the affected notes before build.
+10. Once the content checks and the published-form check pass, run the natural prose pass in [references/natural-prose.md](references/natural-prose.md) over the whole `teaching-notes.md`. Fix wording-only issues directly, keeping the template's structure, headings and order, then rerun the published-form check. Tell the author briefly which kinds of tells were fixed and list any left in place because fixing them needs a content decision.
+
+11. Run the quality check and obtain review. If the manuscript later changes, identify and refresh the affected notes before build.
 
 ## Writing rules for the published notes
 
@@ -70,7 +72,7 @@ Copy [the teaching-note template](assets/teaching-notes-template.md) into the ca
 
 Read [Working contract](references/working-contract.md) for independent use, the case file, review records and revision handling. Read [Source basis](references/source-basis.md) when checking provenance or resolving old guidance.
 
-Use [Teaching-note template](assets/teaching-notes-template.md), [style profile of published notes](references/style-profile.md) and [method contract](references/teaching-notes-methods.md) during population. Run [the published-form check](scripts/tn_lint.py) before review; its unit tests are in scripts/tn_lint_test.py.
+Use [Teaching-note template](assets/teaching-notes-template.md), [style profile of published notes](references/style-profile.md) and [method contract](references/teaching-notes-methods.md) during population. Run [the published-form check](scripts/tn_lint.py) before review; its unit tests are in scripts/tn_lint_test.py. Finish with the [natural prose pass](references/natural-prose.md).
 
 ## Stage transition and context compaction
 
@@ -108,6 +110,7 @@ Read [the portable example reference](references/examples.md) for source details
 - Game Scores uses the case's actual characteristic names (at most two, short) in plain words; the item-to-objective map is in the case file working record.
 - Published-form check: `tn_lint.py` on the companion file reports no hits. Any hit, including an acronym not spelled out, an internal code or a skill word, is a blocker. The result is recorded in the case file.
 - The notes read like the real ones: compare the section order, headings and lengths with the template and references/style-profile.md; moments are named by episode number and title, character and what happens.
+- Natural prose pass run last per references/natural-prose.md: wording-only fixes made, content-level tells flagged for the author, published-form check rerun clean, structure and headings unchanged.
 - Debrief guidance explains evidence and trade-offs, supports defensible reasoning and avoids generic praise.
 - Delivery requirements are verified for this case; adaptations are labeled as suggestions.
 - No inherited sample names, unsupported team configurations, hidden answer leaks or unfilled final fields remain.

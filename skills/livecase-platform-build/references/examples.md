@@ -1,4 +1,4 @@
-# 9. Final LiveCase platform build
+# 10. Final LiveCase platform build
 
 Reference for a build verification checklist: FormFab, Tasks, p. 15, and Appendix A: Detailed Scenario Outline, pp. 34-35.
 What to learn: the task inventory differentiates multiple-choice questions, open AI conversations, ranking, written responses and feedback, while the walkthrough explains their order. These are useful categories for checking fidelity after conversion.
